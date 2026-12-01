@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-doc-anchor-hero-zh-dark.webp">
-  <img src="docs/assets/dsh-doc-anchor-hero-zh-light.webp" width="100%" alt="dsh-doc-anchor 配图：在本仓 two-pages.pdf 夹具上的真实运行 —— 页锚点 p.1 为字符 0–36、p.2 为 38–74，查询 fatigue 定位到第 2 页字符 53–60；右侧是两份不可变快照与 REP v1 证据记录">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-doc-anchor/main/docs/assets/dsh-doc-anchor-hero-zh-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-doc-anchor/main/docs/assets/dsh-doc-anchor-hero-zh-light.webp" width="100%" alt="dsh-doc-anchor 配图：在本仓 two-pages.pdf 夹具上的真实运行 —— 页锚点 p.1 为字符 0–36、p.2 为 38–74，查询 fatigue 定位到第 2 页字符 53–60；右侧是两份不可变快照与 REP v1 证据记录">
 </picture>
 
 # dsh-doc-anchor
@@ -31,8 +31,8 @@
 - 可选的辅助工具：`doc_locate`（查找逐字引文）与 `doc_tables`（读回表格网格）。
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-doc-anchor-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-doc-anchor-flow-v5-light.svg" width="100%" alt="dsh-doc-anchor 结构图：PDF / HTML / LaTeX / Markdown 文档先抽取成文本与块，再落成带精确字符偏移的页码、章节、表格、段落锚点，最后封存为一条 REP v1 证据记录，由 doc_locate 与 doc_tables 回读快照">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-doc-anchor/main/docs/assets/dsh-doc-anchor-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-doc-anchor/main/docs/assets/dsh-doc-anchor-flow-v5-light.svg" width="100%" alt="dsh-doc-anchor 结构图：PDF / HTML / LaTeX / Markdown 文档先抽取成文本与块，再落成带精确字符偏移的页码、章节、表格、段落锚点，最后封存为一条 REP v1 证据记录，由 doc_locate 与 doc_tables 回读快照">
 </picture>
 
 *结构：抽取 → 锚定 → 记录；`doc_anchor` 返回定位器，`doc_locate` 与 `doc_tables` 回读已存的快照。图内只有抽取器、运行时与工具的真实名称，五语共用同一张结构图。*
@@ -139,7 +139,7 @@ HTML 的 `<table>` 与 LaTeX 的 `tabular` 会被结构化解析；PDF 表格则
 
 ## 评测
 
-![dsh-doc-anchor 评测：本检出里的真实测试运行 —— 抽取、运行时、工具面与包契约共 59 项通过，5 项外部 pdftotext 集成测试因本机未装该二进制而跳过](docs/assets/dsh-doc-anchor-demo.gif)
+![dsh-doc-anchor 评测：本检出里的真实测试运行 —— 抽取、运行时、工具面与包契约共 59 项通过，5 项外部 pdftotext 集成测试因本机未装该二进制而跳过](https://raw.githubusercontent.com/PerryLink/dsh-doc-anchor/main/docs/assets/dsh-doc-anchor-demo.gif)
 
 *动图是本检出里 `pnpm test` 的真实输出（2026-11-21 复跑）。5 项外部 `pdftotext` 集成测试因本机未安装该二进制而跳过；其余用例覆盖的是内置路径。*
 

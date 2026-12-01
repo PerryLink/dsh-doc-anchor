@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-doc-anchor-hero-en-dark.webp">
-  <img src="docs/assets/dsh-doc-anchor-hero-en-light.webp" width="100%" alt="dsh-doc-anchor: una ejecución real sobre el fixture two-pages.pdf versionado — anclas de página p.1 0–36 y p.2 38–74, un acierto de locate para \"fatigue\" mapeado a la página 2 en los caracteres 53–60, más los dos snapshots inmutables y el registro de evidencia REP v1">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-doc-anchor/main/docs/assets/dsh-doc-anchor-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-doc-anchor/main/docs/assets/dsh-doc-anchor-hero-en-light.webp" width="100%" alt="dsh-doc-anchor: una ejecución real sobre el fixture two-pages.pdf versionado — anclas de página p.1 0–36 y p.2 38–74, un acierto de locate para \"fatigue\" mapeado a la página 2 en los caracteres 53–60, más los dos snapshots inmutables y el registro de evidencia REP v1">
 </picture>
 
 # dsh-doc-anchor
@@ -31,8 +31,8 @@
 - Ayudantes opcionales: `doc_locate` (encontrar una cita literal) y `doc_tables` (leer las rejillas de tabla de vuelta).
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-doc-anchor-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-doc-anchor-flow-v5-light.svg" width="100%" alt="dsh-doc-anchor estructura: un documento PDF, HTML, LaTeX o Markdown se extrae en texto y bloques, se ancla como localizadores de página, sección, tabla y párrafo con offsets de carácter exactos, y se sella en un registro de evidencia REP v1 cuyos snapshots doc_locate y doc_tables leen de vuelta">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-doc-anchor/main/docs/assets/dsh-doc-anchor-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-doc-anchor/main/docs/assets/dsh-doc-anchor-flow-v5-light.svg" width="100%" alt="dsh-doc-anchor estructura: un documento PDF, HTML, LaTeX o Markdown se extrae en texto y bloques, se ancla como localizadores de página, sección, tabla y párrafo con offsets de carácter exactos, y se sella en un registro de evidencia REP v1 cuyos snapshots doc_locate y doc_tables leen de vuelta">
 </picture>
 
 *Estructura: extraer → anclar → registrar; `doc_anchor` devuelve los localizadores, y `doc_locate` / `doc_tables` leen de vuelta los snapshots almacenados. Las etiquetas de token dentro del diagrama son los nombres reales de los extractores, del runtime y de las herramientas, así que la misma imagen sirve para los cinco idiomas.*
@@ -139,7 +139,7 @@ Los valores inválidos fallan de forma explícita al montar (p. ej. `maxAnchors 
 
 ## Evaluación
 
-![dsh-doc-anchor evaluación: la suite de pruebas real en este checkout — 59 pruebas pasan en extracción, runtime, superficie de herramientas y contrato del paquete, con las cinco pruebas de integración de pdftotext externo omitidas](docs/assets/dsh-doc-anchor-demo.gif)
+![dsh-doc-anchor evaluación: la suite de pruebas real en este checkout — 59 pruebas pasan en extracción, runtime, superficie de herramientas y contrato del paquete, con las cinco pruebas de integración de pdftotext externo omitidas](https://raw.githubusercontent.com/PerryLink/dsh-doc-anchor/main/docs/assets/dsh-doc-anchor-demo.gif)
 
 *Animado: la ejecución real de `pnpm test` en este checkout (reejecutada el 2026-11-21). Las cinco pruebas de integración de `pdftotext` externo se omiten porque ese binario no está instalado aquí; la ruta integrada es lo que cubre el resto de la suite.*
 

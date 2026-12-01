@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-doc-anchor-hero-en-dark.webp">
-  <img src="docs/assets/dsh-doc-anchor-hero-en-light.webp" width="100%" alt="dsh-doc-anchor: रिपॉज़िटरी में मौजूद two-pages.pdf फ़िक्सचर पर असली रन — पेज एंकर p.1 0–36 और p.2 38–74, शब्द fatigue के लिए locate हिट पेज 2 पर अक्षर 53–60, साथ में दो अपरिवर्तनीय स्नैपशॉट और REP v1 एविडेंस रिकॉर्ड">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-doc-anchor/main/docs/assets/dsh-doc-anchor-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-doc-anchor/main/docs/assets/dsh-doc-anchor-hero-en-light.webp" width="100%" alt="dsh-doc-anchor: रिपॉज़िटरी में मौजूद two-pages.pdf फ़िक्सचर पर असली रन — पेज एंकर p.1 0–36 और p.2 38–74, शब्द fatigue के लिए locate हिट पेज 2 पर अक्षर 53–60, साथ में दो अपरिवर्तनीय स्नैपशॉट और REP v1 एविडेंस रिकॉर्ड">
 </picture>
 
 # dsh-doc-anchor
@@ -31,8 +31,8 @@
 - वैकल्पिक सहायक: `doc_locate` (शब्दशः उद्धरण खोजना) और `doc_tables` (टेबल ग्रिड वापस पढ़ना)।
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-doc-anchor-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-doc-anchor-flow-v5-light.svg" width="100%" alt="dsh-doc-anchor संरचना: एक PDF, HTML, LaTeX या Markdown दस्तावेज़ पाठ और ब्लॉक में निकाला जाता है, सटीक अक्षर ऑफ़सेट के साथ पेज, सेक्शन, टेबल और पैराग्राफ लोकेटर के रूप में एंकर किया जाता है, और REP v1 एविडेंस रिकॉर्ड में सील किया जाता है जिसके स्नैपशॉट doc_locate और doc_tables वापस पढ़ते हैं">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-doc-anchor/main/docs/assets/dsh-doc-anchor-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-doc-anchor/main/docs/assets/dsh-doc-anchor-flow-v5-light.svg" width="100%" alt="dsh-doc-anchor संरचना: एक PDF, HTML, LaTeX या Markdown दस्तावेज़ पाठ और ब्लॉक में निकाला जाता है, सटीक अक्षर ऑफ़सेट के साथ पेज, सेक्शन, टेबल और पैराग्राफ लोकेटर के रूप में एंकर किया जाता है, और REP v1 एविडेंस रिकॉर्ड में सील किया जाता है जिसके स्नैपशॉट doc_locate और doc_tables वापस पढ़ते हैं">
 </picture>
 
 *संरचना: निकालना → एंकर करना → दर्ज करना; `doc_anchor` लोकेटर लौटाता है, और `doc_locate` / `doc_tables` संग्रहीत स्नैपशॉट वापस पढ़ते हैं। डायग्राम के अंदर टोकन लेबल असली एक्सट्रैक्टर, रनटाइम और टूल के नाम हैं, इसलिए एक ही चित्र पाँचों भाषाओं के लिए काम आता है।*
@@ -139,7 +139,7 @@ HTML `<table>` और LaTeX `tabular` संरचनात्मक रूप �
 
 ## मूल्यांकन
 
-![dsh-doc-anchor मूल्यांकन: इस चेकआउट में असली टेस्ट सूट — एक्सट्रैक्शन, रनटाइम, टूल सतह और पैकेज अनुबंध में 59 टेस्ट पास, पाँच बाहरी pdftotext इंटीग्रेशन टेस्ट छोड़े गए](docs/assets/dsh-doc-anchor-demo.gif)
+![dsh-doc-anchor मूल्यांकन: इस चेकआउट में असली टेस्ट सूट — एक्सट्रैक्शन, रनटाइम, टूल सतह और पैकेज अनुबंध में 59 टेस्ट पास, पाँच बाहरी pdftotext इंटीग्रेशन टेस्ट छोड़े गए](https://raw.githubusercontent.com/PerryLink/dsh-doc-anchor/main/docs/assets/dsh-doc-anchor-demo.gif)
 
 *एनिमेटेड: इस चेकआउट में `pnpm test` का असली रन (2026-11-21 को दोबारा चलाया गया)। पाँच बाहरी `pdftotext` इंटीग्रेशन टेस्ट छोड़े गए क्योंकि वह बाइनरी यहाँ इंस्टॉल नहीं है; बाकी सूट अंतर्निहित पथ को कवर करती है।*
 
