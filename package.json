@@ -1,6 +1,6 @@
 {
   "name": "dsh-doc-anchor",
-  "version": "0.2.10",
+  "version": "0.2.11",
   "description": "Turn PDF / HTML / LaTeX / Markdown documents into locatable evidence surfaces for DeepSeek Harness: content-addressed snapshots of the original bytes plus the extracted text, page/section/paragraph/char anchors, table grids and a REP v1 evidence record. It does not render, read, translate or judge — it produces coordinates other plugins can cite.",
   "author": "PerryLink contributors",
   "repository": {
@@ -62,16 +62,16 @@
   },
   "packageManager": "pnpm@12.16.1",
   "peerDependencies": {
-    "@deepseek-ai/cordis": "^4.0.5-alpha.1",
+    "@deepseek-ai/cordis": "^4.0.5-alpha.1 || ~4.2.0-alpha.4",
     "@deepseek-ai/dsh-tools": ">=0.2.1-0 <0.3.0 || >=0.2.2-0 <0.3.0 || >=0.2.3-0 <0.3.0-0",
-    "@deepseek-ai/schemastery": "^3.18.5-alpha.1",
+    "@deepseek-ai/schemastery": "^3.18.5-alpha.1 || ~3.20.0-alpha.4",
     "@perrylink/dsh-research-core": "^0.1.0"
   },
   "dependencies": {},
   "devDependencies": {
-    "@deepseek-ai/cordis": "4.2.0-alpha.3",
-    "@deepseek-ai/dsh-tools": "0.2.3-alpha.4",
-    "@deepseek-ai/schemastery": "3.20.0-alpha.3",
+    "@deepseek-ai/cordis": "4.2.0-alpha.4",
+    "@deepseek-ai/dsh-tools": "0.3.0-alpha.1",
+    "@deepseek-ai/schemastery": "3.20.0-alpha.4",
     "@perrylink/dsh-research-core": "file:../dsh-research-core",
     "@types/node": "^22.20.5",
     "typescript": "^5.9.0",
