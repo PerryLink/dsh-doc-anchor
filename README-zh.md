@@ -6,6 +6,8 @@
 
 # dsh-doc-anchor
 
+当前版本 `0.2.16`。
+
 **把 PDF / HTML / LaTeX / Markdown 文档变成 DeepSeek Harness 里可定位的证据。**
 
 *它不做阅读器，不做渲染，也不做翻译 —— 只提供坐标、不可变快照，以及一份任何人都能复核的证据记录。*

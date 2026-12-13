@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- Docs: restore the five-language `current version` line (`0.2.16`, matching `package.json`): translate the English README's Chinese line and add the missing line to README-zh/es/pt/hi.
+
 ## [0.2.16] - 2026-12-13
 
 ### Changed

@@ -6,6 +6,8 @@
 
 # dsh-doc-anchor
 
+Versão atual `0.2.16`.
+
 **Transforma documentos PDF / HTML / LaTeX / Markdown em superfícies de evidência localizáveis para o DeepSeek Harness.**
 
 *Sem leitor, sem renderizador, sem tradução — apenas coordenadas, snapshots imutáveis e um registro de evidência que qualquer pessoa pode reverificar.*
