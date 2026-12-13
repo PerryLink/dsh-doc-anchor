@@ -141,6 +141,8 @@ HTML 的 `<table>` 与 LaTeX 的 `tabular` 会被结构化解析；PDF 表格则
 
 ![dsh-doc-anchor 评测：本检出里的真实测试运行 —— 抽取、运行时、工具面与包契约共 59 项通过，5 项外部 pdftotext 集成测试因本机未装该二进制而跳过](https://raw.githubusercontent.com/PerryLink/dsh-doc-anchor/main/docs/assets/dsh-doc-anchor-demo.gif)
 
+*示意渲染（Illustrative mockup）：由真实命令输出渲染的示意帧，不是真实截图。*
+
 *动图是本检出里 `pnpm test` 的真实输出（2026-11-21 复跑）。5 项外部 `pdftotext` 集成测试因本机未安装该二进制而跳过；其余用例覆盖的是内置路径。*
 
 - **59 个测试 / 6 个文件**：抽取（文本、markdown、HTML、LaTeX、PDF，含 FlateDecode、ToUnicode CMap、多页偏移、加密、页数上限、扫描件，以及文档以块级标签开头时的 HTML 偏移）、运行时（路径逃逸、符号链接逃逸、大小上限、persist=false、记录写入、锚点上限的截断边界与校验、不产生证据冲突的重复锚定、Unicode 大小写不敏感的 locate 偏移）、工具（schema、成功/失败渲染、locate 与 tables 端到端、不支持的 `doc_tables` 输入）、包契约。

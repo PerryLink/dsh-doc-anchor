@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-doc-anchor/main/docs/assets/dsh-doc-anchor-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-doc-anchor/main/docs/assets/dsh-doc-anchor-hero-en-light.webp" width="100%" alt="dsh-doc-anchor: una ejecución real sobre el fixture two-pages.pdf versionado — anclas de página p.1 0–36 y p.2 38–74, un acierto de locate para \"fatigue\" mapeado a la página 2 en los caracteres 53–60, más los dos snapshots inmutables y el registro de evidencia REP v1">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-doc-anchor/main/docs/assets/dsh-doc-anchor-hero-en-light.webp" width="100%" alt="dsh-doc-anchor: una mockup ilustrativo (salida real renderizada) sobre el fixture two-pages.pdf versionado — anclas de página p.1 0–36 y p.2 38–74, un acierto de locate para \"fatigue\" mapeado a la página 2 en los caracteres 53–60, más los dos snapshots inmutables y el registro de evidencia REP v1">
 </picture>
 
 # dsh-doc-anchor
@@ -141,7 +141,7 @@ Los valores inválidos fallan de forma explícita al montar (p. ej. `maxAnchors 
 
 ![dsh-doc-anchor evaluación: la suite de pruebas real en este checkout — 59 pruebas pasan en extracción, runtime, superficie de herramientas y contrato del paquete, con las cinco pruebas de integración de pdftotext externo omitidas](https://raw.githubusercontent.com/PerryLink/dsh-doc-anchor/main/docs/assets/dsh-doc-anchor-demo.gif)
 
-*Animado: la ejecución real de `pnpm test` en este checkout (reejecutada el 2026-11-21). Las cinco pruebas de integración de `pdftotext` externo se omiten porque ese binario no está instalado aquí; la ruta integrada es lo que cubre el resto de la suite.*
+*Animado: la mockup ilustrativo (salida real renderizada) de `pnpm test` en este checkout (reejecutada el 2026-11-21). Las cinco pruebas de integración de `pdftotext` externo se omiten porque ese binario no está instalado aquí; la ruta integrada es lo que cubre el resto de la suite.*
 
 - **59 pruebas / 6 archivos**: extracción (texto, markdown, HTML, LaTeX, PDF incl. FlateDecode, ToUnicode CMap, offsets multipágina, cifrado, límite de páginas, escaneos, offsets HTML cuando un documento empieza con una etiqueta de bloque), runtime (escapes de ruta, escape por symlink, límite de tamaño, persist=false, registros, borde de truncado por límite de anclas y validación, reanclaje sin conflicto de evidencia, offsets de locate insensibles a mayúsculas con Unicode), herramientas (esquemas, renders de éxito/fallo, locate/tables de extremo a extremo, entrada no soportada de `doc_tables`), contrato del paquete.
 - **Los fixtures PDF sintéticos** se construyen en las pruebas (`test/fixtures/make-pdf.ts`) — no se versiona ningún PDF con derechos de autor, y "corpus de PDF del mundo real" es un hueco explícito en lugar de un resultado declarado.

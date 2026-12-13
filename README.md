@@ -7,7 +7,7 @@
 
 # dsh-doc-anchor
 
-当前版本 `0.2.13`。
+当前版本 `0.2.14`。
 
 **Turn PDF / HTML / LaTeX / Markdown documents into locatable evidence surfaces for DeepSeek Harness.**
 
@@ -142,6 +142,8 @@ Invalid values fail loud at mount (e.g. `maxAnchors > 500`, `recordDir` containi
 ## Evaluation
 
 ![dsh-doc-anchor evaluation: the real test suite in this checkout — 59 tests passed across extraction, runtime, tool surface and package contract, with the five external pdftotext integration tests skipped](https://raw.githubusercontent.com/PerryLink/dsh-doc-anchor/main/docs/assets/dsh-doc-anchor-demo.gif)
+
+*Illustrative mockup — frames rendered from the real command output; not a screenshot.*
 
 *Animated: the real `pnpm test` run in this checkout (re-run 2026-11-21). The five external-`pdftotext` integration tests are skipped because that binary is not installed here; the built-in path is what the rest of the suite covers.*
 

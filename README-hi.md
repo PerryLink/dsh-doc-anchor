@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-doc-anchor/main/docs/assets/dsh-doc-anchor-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-doc-anchor/main/docs/assets/dsh-doc-anchor-hero-en-light.webp" width="100%" alt="dsh-doc-anchor: रिपॉज़िटरी में मौजूद two-pages.pdf फ़िक्सचर पर असली रन — पेज एंकर p.1 0–36 और p.2 38–74, शब्द fatigue के लिए locate हिट पेज 2 पर अक्षर 53–60, साथ में दो अपरिवर्तनीय स्नैपशॉट और REP v1 एविडेंस रिकॉर्ड">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-doc-anchor/main/docs/assets/dsh-doc-anchor-hero-en-light.webp" width="100%" alt="dsh-doc-anchor: रिपॉज़िटरी में मौजूद two-pages.pdf फ़िक्सचर पर इलस्ट्रेटिव मॉकअप — पेज एंकर p.1 0–36 और p.2 38–74, शब्द fatigue के लिए locate हिट पेज 2 पर अक्षर 53–60, साथ में दो अपरिवर्तनीय स्नैपशॉट और REP v1 एविडेंस रिकॉर्ड">
 </picture>
 
 # dsh-doc-anchor
@@ -141,7 +141,7 @@ HTML `<table>` और LaTeX `tabular` संरचनात्मक रूप �
 
 ![dsh-doc-anchor मूल्यांकन: इस चेकआउट में असली टेस्ट सूट — एक्सट्रैक्शन, रनटाइम, टूल सतह और पैकेज अनुबंध में 59 टेस्ट पास, पाँच बाहरी pdftotext इंटीग्रेशन टेस्ट छोड़े गए](https://raw.githubusercontent.com/PerryLink/dsh-doc-anchor/main/docs/assets/dsh-doc-anchor-demo.gif)
 
-*एनिमेटेड: इस चेकआउट में `pnpm test` का असली रन (2026-11-21 को दोबारा चलाया गया)। पाँच बाहरी `pdftotext` इंटीग्रेशन टेस्ट छोड़े गए क्योंकि वह बाइनरी यहाँ इंस्टॉल नहीं है; बाकी सूट अंतर्निहित पथ को कवर करती है।*
+*एनिमेटेड: इस चेकआउट में `pnpm test` का इलस्ट्रेटिव मॉकअप (2026-11-21 को दोबारा चलाया गया)। पाँच बाहरी `pdftotext` इंटीग्रेशन टेस्ट छोड़े गए क्योंकि वह बाइनरी यहाँ इंस्टॉल नहीं है; बाकी सूट अंतर्निहित पथ को कवर करती है।*
 
 - **59 टेस्ट / 6 फ़ाइलें**: एक्सट्रैक्शन (टेक्स्ट, markdown, HTML, LaTeX, PDF incl. FlateDecode, ToUnicode CMap, मल्टी-पेज ऑफ़सेट, एन्क्रिप्टेड, पेज सीमा, स्कैन, दस्तावेज़ के ब्लॉक टैग से शुरू होने पर HTML ऑफ़सेट), रनटाइम (पथ एस्केप, symlink एस्केप, आकार सीमा, persist=false, रिकॉर्ड, एंकर-सीमा ट्रंकेशन सीमा और वैलिडेशन, एविडेंस विरोध के बिना पुनः-एंकरिंग, Unicode केस-असंवेदनशील locate ऑफ़सेट), टूल (स्कीमा, सफलता/विफलता रेंडर, end-to-end locate/tables, असमर्थित `doc_tables` इनपुट), पैकेज अनुबंध।
 - **सिंथेटिक PDF फ़िक्सचर** टेस्ट में बनाए जाते हैं (`test/fixtures/make-pdf.ts`) — कोई कॉपीराइटेड PDF कमिट नहीं होता, और "वास्तविक दुनिया का PDF कॉर्पस" दावा किए गए परिणाम के बजाय एक स्पष्ट अंतराल है।
