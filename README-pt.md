@@ -1,9 +1,8 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-doc-anchor/main/docs/assets/dsh-doc-anchor-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-doc-anchor/main/docs/assets/dsh-doc-anchor-hero-en-light.webp" width="100%" alt="dsh-doc-anchor: uma mockup ilustrativo (saída real renderizada) sobre o fixture two-pages.pdf versionado — âncoras de página p.1 0–36 e p.2 38–74, um acerto de locate para a palavra fatigue mapeado para a página 2 nos caracteres 53–60, além dos dois snapshots imutáveis e do registro de evidência REP v1">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-doc-anchor/main/docs/assets/dsh-doc-anchor-tool-card-2026-12-13.png" width="100%" alt="Cartão real do resultado de dsh-doc-anchor: a chamada doc_anchor expandida na interface web do DeepSeek Harness, com os argumentos de entrada e o resultado de ancoragem PDF (2 páginas / 74 caracteres / 2 âncoras de página; o sha256 dos dois snapshots imutáveis — bytes originais e texto extraído —, o id de evidência REP e o caminho do registo, mais dois avisos de fonte do extrator integrado; o doc_locate do mesmo turno situa fatigue na página 2, caracteres 53–60)">
+
+<sub>Captura real (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): renderização da interface web do resultado de <code>doc_anchor</code> — a entrada é o `test/fixtures/two-pages.pdf` do repositório e a saída é resultado de ancoragem PDF (2 páginas / 74 caracteres / 2 âncoras de página; o sha256 dos dois snapshots imutáveis — bytes originais e texto extraído —, o id de evidência REP e o caminho do registo, mais dois avisos de fonte do extrator integrado; o doc_locate do mesmo turno situa fatigue na página 2, caracteres 53–60). A sessão é um fixture construído a partir da saída real da ferramenta e carregado pelo host, não um mockup.</sub>
 
 # dsh-doc-anchor
 
@@ -36,6 +35,8 @@
 </picture>
 
 *Estrutura: extrair → ancorar → registrar; `doc_anchor` devolve os localizadores, e `doc_locate` / `doc_tables` leem de volta os snapshots armazenados. Os rótulos de token dentro do diagrama são os nomes reais dos extratores, do runtime e das ferramentas, então a mesma imagem serve aos cinco idiomas.*
+
+O hero do README é agora uma **captura real do cartão de resultado da ferramenta**, `docs/assets/dsh-doc-anchor-tool-card-2026-12-13.png`: `doc_anchor` foi executada de verdade sobre o `test/fixtures/two-pages.pdf` do repositório (execução local de `tool.execute()` + `tool.output.render()`; as entradas e respostas dos fornecedores vêm de fixtures do repositório ou recursos incluídos, e a construção da entrada está registada no `capture.json` ao lado); a sua saída foi transformada por `make-session.mjs` numa sessão fixture v4 validada pelo host, renderizada pela interface web do DSH dsh-v0.3.0-rc.1 num `DSH_HOME` isolado e capturada com Playwright (2026-12-13; pipeline de captura: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)). Os banners hero antigos gerados, o diagrama de fluxo e as imagens de demonstração permanecem em `docs/assets/` para ligações externas e continuam a ser mockups ilustrativos.
 
 ## O que não faz
 

@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.2.16] - 2026-12-13
+
+### Changed
+
+- Docs: the five-language README hero is now a **real tool-result-card screenshot** instead of an illustrative banner — `docs/assets/dsh-doc-anchor-tool-card-2026-12-13.png`, captured with Playwright from the live DeepSeek Harness `dsh-v0.3.0-rc.1` Web UI rendering a fixture session whose tool results are this plugin's genuine `doc_anchor` + `doc_locate` output on the committed `test/fixtures/two-pages.pdf` fixture (2 pages / 74 chars / 2 page anchors; the sha256 of both immutable snapshots, the REP evidence id ev-8982b843f832 and the record path; doc_locate maps fatigue to page 2, chars 53–60). `capture.json` (new) and `screenshots.json` (new) record the capture as `real: true` together with the session fixture, generation command, selectors, assertions and sha256, plus how the input was constructed (committed PDF fixture; isolated evidence store). README version line synced to 0.2.16; `src/version.ts` bumped with `package.json`. Generated banner/flow/demo images stay in docs/assets as illustrative mockups. No code/API change.
+
 ## [0.2.15] - 2026-12-13
 
 ### Changed

@@ -1,9 +1,8 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-doc-anchor/main/docs/assets/dsh-doc-anchor-hero-zh-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-doc-anchor/main/docs/assets/dsh-doc-anchor-hero-zh-light.webp" width="100%" alt="dsh-doc-anchor 配图：在本仓 two-pages.pdf 夹具上的真实运行 —— 页锚点 p.1 为字符 0–36、p.2 为 38–74，查询 fatigue 定位到第 2 页字符 53–60；右侧是两份不可变快照与 REP v1 证据记录">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-doc-anchor/main/docs/assets/dsh-doc-anchor-tool-card-2026-12-13.png" width="100%" alt="dsh-doc-anchor 真实工具结果卡片：DeepSeek Harness Web UI 中 doc_anchor 工具调用展开后的输入参数与工具真实返回的PDF 锚定结果（2 页 / 74 字符 / 2 个页锚点；原始字节与提取文本两份不可变快照的 sha256、REP 证据 id 与记录路径，另含内置提取器对字体的两条警告；同一轮 doc_locate 把 fatigue 定位到第 2 页字符 53–60）">
+
+<sub>真实截图（2026-12-13，DSH <code>dsh-v0.3.0-rc.1</code>）：Web UI 对 <code>doc_anchor</code> 工具结果的真实渲染——输入为仓内 `test/fixtures/two-pages.pdf`，输出是工具真实返回的PDF 锚定结果（2 页 / 74 字符 / 2 个页锚点；原始字节与提取文本两份不可变快照的 sha256、REP 证据 id 与记录路径，另含内置提取器对字体的两条警告；同一轮 doc_locate 把 fatigue 定位到第 2 页字符 53–60）。会话由真实工具输出构造成 fixture 再交给宿主读取并渲染，非示意图。</sub>
 
 # dsh-doc-anchor
 
@@ -36,6 +35,8 @@
 </picture>
 
 *结构：抽取 → 锚定 → 记录；`doc_anchor` 返回定位器，`doc_locate` 与 `doc_tables` 回读已存的快照。图内只有抽取器、运行时与工具的真实名称，五语共用同一张结构图。*
+
+README 的 hero 已换成**真实工具结果截图** `docs/assets/dsh-doc-anchor-tool-card-2026-12-13.png`：`doc_anchor` 在仓内 `test/fixtures/two-pages.pdf`上真实运行（本地执行 `tool.execute()` + `tool.output.render()`；输入与 provider 回答取自仓内测试夹具或内置资源，构造说明记在同目录 `capture.json`），其输出经 `make-session.mjs` 构造成宿主校验通过的 v4 会话 fixture，再由隔离 `DSH_HOME` 中的 DSH dsh-v0.3.0-rc.1 Web UI 渲染并用 Playwright 截图（2026-12-13；采集管线见 [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)）。程序生成的旧 hero、流程图与演示图保留在 `docs/assets/` 供外链使用，均为示意图。
 
 ## 它不做什么
 

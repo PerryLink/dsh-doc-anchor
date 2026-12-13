@@ -1,9 +1,8 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-doc-anchor/main/docs/assets/dsh-doc-anchor-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-doc-anchor/main/docs/assets/dsh-doc-anchor-hero-en-light.webp" width="100%" alt="dsh-doc-anchor: रिपॉज़िटरी में मौजूद two-pages.pdf फ़िक्सचर पर इलस्ट्रेटिव मॉकअप — पेज एंकर p.1 0–36 और p.2 38–74, शब्द fatigue के लिए locate हिट पेज 2 पर अक्षर 53–60, साथ में दो अपरिवर्तनीय स्नैपशॉट और REP v1 एविडेंस रिकॉर्ड">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-doc-anchor/main/docs/assets/dsh-doc-anchor-tool-card-2026-12-13.png" width="100%" alt="dsh-doc-anchor का वास्तविक टूल-परिणाम कार्ड: DeepSeek Harness Web UI में doc_anchor कॉल खुला हुआ, उसके इनपुट आर्ग्युमेंट और PDF एंकरिंग परिणाम (2 पेज / 74 अक्षर / 2 पेज एंकर; दो अपरिवर्तनीय स्नैपशॉट — मूल बाइट्स और निकाला गया टेक्स्ट — का sha256, REP एविडेंस id और रिकॉर्ड पाथ, साथ में अंतर्निहित एक्सट्रैक्टर की दो फ़ॉन्ट चेतावनियाँ; उसी टर्न का doc_locate fatigue को पेज 2, अक्षर 53–60 पर ले जाता है)">
+
+<sub>वास्तविक स्क्रीनशॉट (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): <code>doc_anchor</code> टूल-परिणाम का Web UI रेंडर — इनपुट रिपॉज़िटरी की `test/fixtures/two-pages.pdf` है और आउटपुट PDF एंकरिंग परिणाम (2 पेज / 74 अक्षर / 2 पेज एंकर; दो अपरिवर्तनीय स्नैपशॉट — मूल बाइट्स और निकाला गया टेक्स्ट — का sha256, REP एविडेंस id और रिकॉर्ड पाथ, साथ में अंतर्निहित एक्सट्रैक्टर की दो फ़ॉन्ट चेतावनियाँ; उसी टर्न का doc_locate fatigue को पेज 2, अक्षर 53–60 पर ले जाता है)। सत्र वास्तविक टूल-आउटपुट से बनाए fixture से लोड हुआ, कोई mockup नहीं।</sub>
 
 # dsh-doc-anchor
 
@@ -36,6 +35,8 @@
 </picture>
 
 *संरचना: निकालना → एंकर करना → दर्ज करना; `doc_anchor` लोकेटर लौटाता है, और `doc_locate` / `doc_tables` संग्रहीत स्नैपशॉट वापस पढ़ते हैं। डायग्राम के अंदर टोकन लेबल असली एक्सट्रैक्टर, रनटाइम और टूल के नाम हैं, इसलिए एक ही चित्र पाँचों भाषाओं के लिए काम आता है।*
+
+README का hero अब **वास्तविक टूल-परिणाम स्क्रीनशॉट** है, `docs/assets/dsh-doc-anchor-tool-card-2026-12-13.png`: `doc_anchor` रिपॉज़िटरी की `test/fixtures/two-pages.pdf` पर वास्तव में चलाया गया (स्थानीय रूप से `tool.execute()` + `tool.output.render()`; इनपुट और provider उत्तर रिपॉज़िटरी के टेस्ट fixtures या बंडल संसाधनों से हैं, और इनपुट निर्माण पास के `capture.json` में दर्ज है); इसका आउटपुट `make-session.mjs` से होस्ट द्वारा सत्यापित v4 सत्र fixture बनाया गया, अलग `DSH_HOME` में DSH dsh-v0.3.0-rc.1 Web UI ने उसे रेंडर किया और Playwright से स्क्रीनशॉट लिया गया (2026-12-13; कैप्चर पाइपलाइन: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md))। पुराने प्रोग्रामेटिक hero, फ़्लो डायग्राम और डेमो चित्र बाहरी लिंक के लिए `docs/assets/` में बने रहते हैं और इलस्ट्रेटिव mockups ही हैं।
 
 ## यह क्या नहीं करता
 

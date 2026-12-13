@@ -1,0 +1,62 @@
+{
+  "schema": "dsh-capture/v1",
+  "repository": "dsh-doc-anchor",
+  "storyboard": [
+    "$ pnpm test",
+    "$ pnpm run check"
+  ],
+  "commands": [
+    "pnpm test",
+    "pnpm run check"
+  ],
+  "size": {
+    "hero": "1280x720",
+    "gif": "960x540",
+    "gifSeconds": 4
+  },
+  "illustrative": true,
+  "illustrativeNote": "Images under docs/assets labelled illustrative are mockups rendered from real command output. The hero image is now a REAL tool-result-card screenshot captured by the toolview pipeline (00-live/fleet-2026-12-13/assets/toolview-capture/README.md): a fixture session built from the tool's real output, rendered by the live DSH dsh-v0.3.0-rc.1 Web UI and captured with Playwright.",
+  "realCaptures": [
+    {
+      "path": "docs/assets/dsh-doc-anchor-tool-card-2026-12-13.png",
+      "kind": "tool-result-card",
+      "real": true,
+      "illustrative": false,
+      "dsh_version": "dsh-v0.3.0-rc.1",
+      "captured_at": "2026-12-13T13:56:30.290Z",
+      "viewport": "1440x900",
+      "browser": "Chromium headless 149.0.7827.55 via Playwright 1.61.1 (--no-sandbox)",
+      "session_id": "toolview-doc-anchor-20261213",
+      "session_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-t/toolview-doc-anchor-20261213/session.v4.jsonl",
+      "tool": "doc_anchor",
+      "spec_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-t/spec-dsh-doc-anchor.json",
+      "session_builder": "make-session.mjs (validate via shipped v4 reader restoreReleasedV4Artifact, then write session.v4.jsonl under an isolated DSH_HOME)",
+      "generation_command": "DSH_HOME=<isolated> dsh web --no-open --port <p>  # then node fixtures-t/scripts/capture-real.mjs <token-url-file> toolview-doc-anchor-20261213 doc_anchor docs/assets/dsh-doc-anchor-tool-card-2026-12-13.png capture-facts.json",
+      "pipeline_doc": "00-live/fleet-2026-12-13/assets/toolview-capture/README.md",
+      "input_construction": "Tool input is the repo's committed PDF test fixture (path test/fixtures/two-pages.pdf resolved inside the repo as workspace root); the evidence/snapshot store is an isolated /tmp root so the repo stays clean. The doc_locate call consumes the evidenceId returned by the first real doc_anchor call. Both outputs are the tools' real render() text.",
+      "selectors": {
+        "tool_card": "[data-tool=\"doc_anchor\"]",
+        "card_state_ok": "[data-tool=\"doc_anchor\"][data-state=\"ok\"]",
+        "expand_turn_process": "button[data-turn-process]",
+        "expand_tool_group": "button[data-process-activity]",
+        "expand_card": "[data-tool=\"doc_anchor\"] [data-disclosure-row]"
+      },
+      "assertions": [
+        "the fixture session declares 2 real tool calls (doc_anchor -> doc_locate); the capture targets the single [data-tool=\"doc_anchor\"] card",
+        "card data-state == \"ok\" (data-variant \"others\")",
+        "card innerText contains \"doc_anchor\" and the real input path test/fixtures/two-pages.pdf",
+        "output section is the tool's real render() text: \"doc_anchor: application/pdf · 2 page(s) · 74 chars · 2 anchor(s)\", the REP evidence id ev-8982b843f832 and both snapshot sha256 values",
+        "the same fixture session carries the real doc_locate output \"doc_locate: 1 hit(s)\" / \"p.2 c.53-60 \\\"fatigue\\\"\"",
+        "input construction recorded: the document is the repo's committed test fixture; the snapshot store is an isolated /tmp root",
+        "zero page errors; viewport 1440x900; PNG <= 400 KB"
+      ],
+      "image_sha256": "f87817df67748c8a167c2523399fd9fcf8f0b4ef2b933ec041ed60326f142bdf",
+      "image_bytes": 117742,
+      "session_fixture_sha256": "66c00efe5e8ef51d1c4aab9fc7b75454c4ff5f7a0dea62a683224d66859c0d55",
+      "spec_sha256": "b4da788bf23fd4df5251bad4b74424214132f832976a93f139add49e21896845",
+      "alt": "dsh-doc-anchor real tool-result card: the doc_anchor call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's genuine PDF anchoring result (2 pages / 74 chars / 2 page anchors; the sha256 of the two immutable snapshots — original bytes and extracted text — the REP evidence id and record path, plus two font warnings from the built-in extractor; the same turn's doc_locate maps fatigue to page 2, chars 53–60)",
+      "caption": "Real screenshot (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): the Web UI rendering of the <code>doc_anchor</code> tool result — the input is the repo's `test/fixtures/two-pages.pdf` and the output is the tool's genuine PDF anchoring result (2 pages / 74 chars / 2 page anchors; the sha256 of the two immutable snapshots — original bytes and extracted text — the REP evidence id and record path, plus two font warnings from the built-in extractor; the same turn's doc_locate maps fatigue to page 2, chars 53–60). The session is a fixture built from the real tool output and loaded by the host, not a mockup."
+    }
+  ],
+  "heroRealCapture": "docs/assets/dsh-doc-anchor-tool-card-2026-12-13.png"
+}
