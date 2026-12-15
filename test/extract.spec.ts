@@ -7,7 +7,7 @@
 import { describe, expect, it } from 'vitest'
 import { DocParseError, extractDocument } from '../src/extract/index.ts'
 import { detectMediaType } from '../src/extract/index.ts'
-import { buildPdf } from './fixtures/make-pdf.ts'
+import { buildObjStmPdf, buildPdf } from './fixtures/make-pdf.ts'
 
 /** Extraction caps used by every test. */
 const CAPS = { maxPages: 20, maxChars: 1_000_000 }
@@ -105,6 +105,26 @@ describe('html', () => {
     expect(doc.tables[0]?.rows).toEqual([['Treatment', '30']])
   })
 
+  it('keeps literal comparison text containing <', () => {
+    const extracted = extractDocument(
+      { bytes: Buffer.from('<p>The result was p < 0.05 and significant.</p>'), mediaType: 'text/html' },
+      CAPS,
+    )
+    expect(extracted.text).toContain('< 0.05 and significant.')
+  })
+
+  it('aggregates nested markup per table cell and keeps empty cells aligned', () => {
+    const extracted = extractDocument(
+      {
+        bytes: Buffer.from('<table><tr><th>A</th><th>B</th></tr><tr><td><b>one</b> two</td><td></td><td>three</td></tr></table>'),
+        mediaType: 'text/html',
+      },
+      CAPS,
+    )
+    expect(extracted.tables[0]?.header).toEqual(['A', 'B'])
+    expect(extracted.tables[0]?.rows).toEqual([['one two', '', 'three']])
+  })
+
   it('flags instruction-like content', () => {
     expect(doc.injectionSuspected).toBe(true)
   })
@@ -159,6 +179,13 @@ describe('latex', () => {
     expect(doc.tables[0]?.header).toEqual(['A', 'B'])
     expect(doc.tables[0]?.rows).toEqual([['1', '2']])
   })
+
+  it('drops environment end declarations instead of leaving their names in the text', () => {
+    const source = '\\begin{document}\\begin{itemize}\\item First\\end{itemize}\\end{document}'
+    const extracted = extractDocument({ bytes: Buffer.from(source), mediaType: 'text/x-latex' }, CAPS)
+    expect(extracted.text).toContain('First')
+    expect(extracted.text).not.toContain('itemize')
+  })
 })
 
 describe('pdf', () => {
@@ -169,6 +196,27 @@ describe('pdf', () => {
     expect(doc.pages).toHaveLength(1)
     expect(doc.pages[0]?.page).toBe(1)
     expect(doc.pages[0]?.start).toBe(0)
+  })
+
+  it('does not insert a newline for Tm runs on the same baseline', () => {
+    const content = 'BT /F1 12 Tf 1 0 0 1 72 720 Tm (Hello) Tj 1 0 0 1 140 720 Tm (world) Tj ET'
+    const pdf = buildPdf([{ lines: [], raw: content }])
+    const doc = extractDocument({ bytes: pdf, mediaType: 'application/pdf' }, CAPS)
+    expect(doc.text).toBe('Helloworld')
+  })
+
+  it('inserts a newline for Tm runs on different baselines', () => {
+    const content = 'BT /F1 12 Tf 1 0 0 1 72 720 Tm (Hello) Tj 1 0 0 1 72 700 Tm (world) Tj ET'
+    const pdf = buildPdf([{ lines: [], raw: content }])
+    const doc = extractDocument({ bytes: pdf, mediaType: 'application/pdf' }, CAPS)
+    expect(doc.text).toBe('Hello\nworld')
+  })
+
+  it('decodes a UTF-16BE BOM string correctly', () => {
+    const content = 'BT /F1 12 Tf 72 720 Td <FEFF00480069> Tj ET'
+    const pdf = buildPdf([{ lines: [], raw: content }])
+    const doc = extractDocument({ bytes: pdf, mediaType: 'application/pdf' }, CAPS)
+    expect(doc.text).toBe('Hi')
   })
 
   it('inflates FlateDecode content streams', () => {
@@ -208,6 +256,19 @@ describe('pdf', () => {
   it('fails on the page cap instead of truncating', () => {
     const pdf = buildPdf([{ lines: ['a'] }, { lines: ['b'] }])
     expect(() => extractDocument({ bytes: pdf, mediaType: 'application/pdf' }, { maxPages: 1, maxChars: 1000 })).toThrow(/2 pages, the limit is 1/u)
+  })
+
+  it('reads objects embedded in a compressed object stream (ObjStm)', () => {
+    const doc = extractDocument({ bytes: buildObjStmPdf('Object stream text'), mediaType: 'application/pdf' }, CAPS)
+    expect(doc.text).toBe('Object stream text')
+  })
+
+  it('uses the latest definition when an incremental update redefines an object', () => {
+    const base = buildPdf([{ lines: ['Old text'] }])
+    const replacement = 'BT /F1 12 Tf 72 720 Td (New text) Tj ET\n'
+    const update = `40 0 obj\n<< /Length ${Buffer.byteLength(replacement, 'latin1')} >>\nstream\n${replacement}endstream\nendobj\n`
+    const doc = extractDocument({ bytes: Buffer.concat([base, Buffer.from(update, 'latin1')]), mediaType: 'application/pdf' }, CAPS)
+    expect(doc.text).toBe('New text')
   })
 })
 

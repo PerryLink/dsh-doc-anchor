@@ -197,6 +197,12 @@ export function extractLatex(input: ExtractInput): ExtractedDoc {
       continue
     }
 
+    if (name === 'end') {
+      const env = readBraced(source, afterName)
+      cursor = env?.next ?? afterName
+      continue
+    }
+
     if (SECTION_LEVELS[name] !== undefined) {
       const argument = readBraced(source, afterName)
       if (argument !== undefined) {

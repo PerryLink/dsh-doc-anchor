@@ -6,7 +6,7 @@
 
 # dsh-doc-anchor
 
-当前版本 `0.2.16`。
+当前版本 `0.2.17`。
 
 **把 PDF / HTML / LaTeX / Markdown 文档变成 DeepSeek Harness 里可定位的证据。**
 
@@ -15,7 +15,7 @@
 [English](README.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
-[![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24.9-brightgreen.svg)]()
+[![Node](https://img.shields.io/badge/node-%5E22.19.0%20%7C%7C%20%3E%3D24.9.0-brightgreen.svg)]()
 [![DSH plugin](https://img.shields.io/badge/dsh--plugin-✅-green)](https://github.com/topics/dsh-plugin)
 
 </div>
@@ -52,9 +52,9 @@ README 的 hero 已换成**真实工具结果截图** `docs/assets/dsh-doc-ancho
 
 | | |
 |---|---|
-| DeepSeek Harness | **`dsh-v0.3.0-rc.1`**（2026-12-12 实测）；peer 区间 `>=0.2.1-0 <0.3.0 \|\| >=0.2.2-0 <0.3.0 \|\| >=0.2.3-0 <0.3.0-0` |
+| DeepSeek Harness | `dsh-v0.3.0-rc.1`（最近核验 2026-12-12）；`engines.dsh`：`>=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`；DSH peer 包范围见 `package.json`。 |
 | Node | `^22.19.0 \|\| >=24.9.0`（实测 `24.22.1`），仅 ESM |
-| Peer | `@perrylink/dsh-research-core ^0.1.0`（共享协议）、`@deepseek-ai/cordis ^4.0.5-alpha.1`、`@deepseek-ai/dsh-tools`、`@deepseek-ai/schemastery ^3.18.5-alpha.1` |
+| Peer | `@perrylink/dsh-research-core ^0.1.0`（共享协议）、`@deepseek-ai/cordis ^4.0.5-alpha.1 || ~4.2.0-alpha.4`、`@deepseek-ai/dsh-tools`、`@deepseek-ai/schemastery ^3.18.5-alpha.1 || ~3.20.0-alpha.4` |
 | 运行时依赖 | **零** |
 
 REP core 包是**必需的 peer**（它是共享协议，而不是同级的另一个功能插件）。两个包需要一起安装：
@@ -133,6 +133,7 @@ HTML 的 `<table>` 与 LaTeX 的 `tabular` 会被结构化解析；PDF 表格则
 ## 已知限制（v0.1）
 
 - **扫描版 PDF** 没有文本层 → 内置后端下 `PARSE_FAILED`。可选外部后端是显式逃生门；永不捆绑，失败会报告而不是静默降级。
+- **PDF 对象流与增量更新**按文件顺序解析（支持 `/ObjStm`，后出现的对象定义胜出）；不支持的流过滤器、加密文件与畸形对象流会带诊断信息失败，而不是静默返回截断文本。外部 PDF 输出同样受 `maxPages` 与 `maxChars` 限制。
 - **已验证：** 2026-11-10，Ubuntu 24.04 + poppler `pdftotext` 24.02.0，`pdftotext` 与 `command` 两条外部路径，两页合成 PDF → `p.1`/`p.2` 页码锚点；无文本层 PDF 会 fail-closed。OCR 本身未测（本机未安装 OCR 二进制，也不捆绑）。
 - **缺少 `ToUnicode` 的 CID 字体** 会渲染成替换字符；每页都会产生一条警告。
 - **PDF 表格** 不做重建。

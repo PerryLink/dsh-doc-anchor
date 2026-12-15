@@ -41,8 +41,45 @@ interface FontMap {
   readonly fromToUnicode: boolean
 }
 
-/** Parse `N 0 obj ... endobj` objects (no xref dependency). */
-function parseObjects(bytes: Buffer): Map<number, PdfObject> {
+/**
+ * Decode one `/Type /ObjStm` object stream into its embedded objects.
+ * PDF 1.5+ files frequently keep the catalog/page/font dictionaries here.
+ */
+function parseObjectStream(object: PdfObject, warnings: string[]): Array<{ num: number; dict: string }> {
+  const count = Number(/\/N\s+(\d+)/u.exec(object.dict)?.[1] ?? Number.NaN)
+  const first = Number(/\/First\s+(\d+)/u.exec(object.dict)?.[1] ?? Number.NaN)
+  if (!Number.isSafeInteger(count) || count < 0 || !Number.isSafeInteger(first) || first < 0) {
+    warnings.push('an object stream has no valid /N or /First; its embedded objects are missing')
+    return []
+  }
+  const data = decodeStream(object, warnings)
+  if (data === undefined) return []
+  if (first > data.length) {
+    warnings.push('an object stream /First offset extends past its data; its embedded objects are missing')
+    return []
+  }
+  const tokens = data.subarray(0, first).toString('latin1').trim().split(/\s+/u).filter(Boolean).map(Number)
+  if (tokens.length < count * 2 || tokens.some(value => !Number.isInteger(value))) {
+    warnings.push('an object stream header is malformed; its embedded objects are missing')
+    return []
+  }
+  const embedded: Array<{ num: number; dict: string }> = []
+  for (let index = 0; index < count; index += 1) {
+    const num = tokens[index * 2]!
+    const offset = tokens[index * 2 + 1]!
+    if (offset < 0 || first + offset >= data.length) continue
+    const next = index + 1 < count ? tokens[(index + 1) * 2 + 1]! : data.length - first
+    const start = first + offset
+    const end = first + next
+    if (end <= start) continue
+    const body = data.subarray(start, Math.min(end, data.length)).toString('latin1').trim()
+    if (body !== '') embedded.push({ num, dict: body })
+  }
+  return embedded
+}
+
+/** Parse `N 0 obj ... endobj` objects (no xref dependency; later revisions win). */
+function parseObjects(bytes: Buffer, warnings: string[]): Map<number, PdfObject> {
   const text = bytes.toString('latin1')
   const objects = new Map<number, PdfObject>()
   const pattern = /(\d+)\s+(\d+)\s+obj\b/gu
@@ -65,7 +102,15 @@ function parseObjects(bytes: Buffer): Map<number, PdfObject> {
     } else {
       dict = text.slice(dictStart, segmentEnd)
     }
-    if (!objects.has(num)) objects.set(num, { num, dict, ...(stream === undefined ? {} : { stream }) })
+    const object: PdfObject = { num, dict, ...(stream === undefined ? {} : { stream }) }
+    // Incremental updates append a new definition of the same object number;
+    // the latest definition in file order wins (the xref would point there).
+    objects.set(num, object)
+    if (stream !== undefined && /\/Type\s*\/ObjStm\b/u.test(dict)) {
+      for (const entry of parseObjectStream(object, warnings)) {
+        objects.set(entry.num, { num: entry.num, dict: entry.dict })
+      }
+    }
   }
   return objects
 }
@@ -211,7 +256,13 @@ const CP1252: Readonly<Record<number, string>> = {
 /** Decode one PDF string with the active font map. */
 function decodeString(bytes: Buffer, font: FontMap | undefined): string {
   if (bytes.length >= 2 && bytes[0] === 0xfe && bytes[1] === 0xff) {
-    return bytes.subarray(2).toString('utf16le').replace(/\u0000/gu, '')
+    const body = Buffer.from(bytes.subarray(2))
+    for (let index = 0; index + 1 < body.length; index += 2) {
+      const high = body[index]!
+      body[index] = body[index + 1]!
+      body[index + 1] = high
+    }
+    return body.toString('utf16le').replace(/\u0000/gu, '')
   }
   if (font !== undefined && font.fromToUnicode) {
     let out = ''
@@ -282,6 +333,7 @@ function extractPageText(
   let font: FontMap | undefined
   let out = ''
   let usedUnmapped = false
+  let textMatrixY: number | undefined
 
   const newline = (): void => {
     if (out !== '' && !out.endsWith('\n')) out += '\n'
@@ -315,7 +367,11 @@ function extractPageText(
         if (numbers.length >= 2 && Math.abs(numbers[1]!.value) > 0.01) newline()
       } else if (operator === 'Tm') {
         const numbers = operands.filter((token): token is { kind: 'number'; value: number } => token.kind === 'number')
-        if (numbers.length >= 6 && Math.abs(numbers[5]!.value) > 0.01) newline()
+        if (numbers.length >= 6) {
+          const y = numbers[5]!.value
+          if (textMatrixY !== undefined && Math.abs(y - textMatrixY) > 0.01) newline()
+          textMatrixY = y
+        }
       } else if (operator === 'T*') {
         newline()
       } else if (operator === 'ET') {
@@ -459,15 +515,18 @@ export function extractPdf(input: ExtractInput, options: PdfExtractOptions): Ext
   if (/\/Encrypt\b/u.test(text)) {
     throw new DocParseError('encrypted_pdf', 'the PDF is encrypted; decrypt it before anchoring (this plugin never guesses passwords)')
   }
-  const objects = parseObjects(input.bytes)
-  if (objects.size === 0) throw new DocParseError('parse_failed', 'no PDF objects found (not a PDF, or a linearized/xref-stream-only file)')
+  const warnings: string[] = []
+  const objects = parseObjects(input.bytes, warnings)
+  if (objects.size === 0) throw new DocParseError('parse_failed', 'no PDF objects found (not a PDF, or a file whose objects are only in unsupported streams)')
   const pageNumbers = pagesOf(objects)
-  if (pageNumbers.length === 0) throw new DocParseError('parse_failed', 'the PDF page tree contains no pages')
+  if (pageNumbers.length === 0) {
+    const detail = warnings.length > 0 ? ` (${warnings.join('; ')})` : ''
+    throw new DocParseError('parse_failed', `the PDF page tree contains no pages${detail}`)
+  }
   if (pageNumbers.length > options.maxPages) {
     throw new DocParseError('parse_failed', `the PDF has ${pageNumbers.length} pages, the limit is ${options.maxPages}`)
   }
 
-  const warnings: string[] = []
   const parts: string[] = []
   const pages: ExtractedPage[] = []
   let offset = 0

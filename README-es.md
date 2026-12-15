@@ -6,7 +6,7 @@
 
 # dsh-doc-anchor
 
-Versión actual `0.2.16`.
+Versión actual `0.2.17`.
 
 **Convierte documentos PDF / HTML / LaTeX / Markdown en superficies de evidencia localizables para DeepSeek Harness.**
 
@@ -15,7 +15,7 @@ Versión actual `0.2.16`.
 [English](README.md) · [简体中文](README-zh.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
-[![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24.9-brightgreen.svg)]()
+[![Node](https://img.shields.io/badge/node-%5E22.19.0%20%7C%7C%20%3E%3D24.9.0-brightgreen.svg)]()
 [![DSH plugin](https://img.shields.io/badge/dsh--plugin-✅-green)](https://github.com/topics/dsh-plugin)
 
 </div>
@@ -52,9 +52,9 @@ El hero del README es ahora una **captura real de la tarjeta de resultado de la 
 
 | | |
 |---|---|
-| DeepSeek Harness | **`dsh-v0.3.0-rc.1`** (verificado el 2026-12-12); línea peer `>=0.2.1-0 <0.3.0 \|\| >=0.2.2-0 <0.3.0 \|\| >=0.2.3-0 <0.3.0-0` |
+| DeepSeek Harness | `dsh-v0.3.0-rc.1` (verificado 2026-12-12); `engines.dsh`: `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`; los rangos de peers DSH están en `package.json`. |
 | Node | `^22.19.0 \|\| >=24.9.0` (probado en `24.22.1`), solo ESM |
-| Peers | `@perrylink/dsh-research-core ^0.1.0` (protocolo compartido), `@deepseek-ai/cordis ^4.0.5-alpha.1`, `@deepseek-ai/dsh-tools`, `@deepseek-ai/schemastery ^3.18.5-alpha.1` |
+| Peers | `@perrylink/dsh-research-core ^0.1.0` (protocolo compartido), `@deepseek-ai/cordis ^4.0.5-alpha.1 || ~4.2.0-alpha.4`, `@deepseek-ai/dsh-tools`, `@deepseek-ai/schemastery ^3.18.5-alpha.1 || ~3.20.0-alpha.4` |
 | Dependencias de runtime | **cero** |
 
 El paquete core REP es un **peer obligatorio** (es el protocolo compartido, no un plugin hermano de funcionalidad). Instala ambos:
@@ -133,6 +133,7 @@ Los valores inválidos fallan de forma explícita al montar (p. ej. `maxAnchors 
 ## Limitaciones conocidas (v0.1)
 
 - **Los PDF escaneados** no tienen capa de texto → `PARSE_FAILED` con el backend integrado. El backend externo opcional es la vía de escape explícita; nunca se empaqueta y sus fallos se reportan, no se degradan en silencio.
+- **Flujos de objetos PDF y actualizaciones incrementales** se leen en orden de archivo (se admite `/ObjStm` y gana la redefinición posterior); filtros de flujo no admitidos, archivos cifrados y flujos de objetos mal formados fallan con un diagnóstico en lugar de devolver texto truncado en silencio. La salida PDF externa también respeta `maxPages` y `maxChars`.
 - **Verificado:** 2026-11-10, poppler `pdftotext` 24.02.0 en Ubuntu 24.04, ambos backends `pdftotext` y `command`, un PDF sintético de dos páginas → anclas de página `p.1`/`p.2`, y un PDF sin texto falla de forma cerrada. El OCR en sí no se probó (no se instaló ningún binario de OCR; ninguno se empaqueta).
 - **Fuentes CID sin `ToUnicode`** se renderizan como caracteres de reemplazo; se emite una advertencia por página.
 - **Las tablas PDF** no se reconstruyen.

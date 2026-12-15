@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.2.17] - 2026-12-15
+
+### Fixed
+
+- Security, correctness, documentation, and DSH 0.3.x compatibility fixes from the 2026-12-14 audit; peer dependencies aligned to the 0.3 line.
+
 ### Fixed
 
 - Docs: restore the five-language `current version` line (`0.2.16`, matching `package.json`): translate the English README's Chinese line and add the missing line to README-zh/es/pt/hi.

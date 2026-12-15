@@ -127,6 +127,50 @@ describe('anchor', () => {
     expect(result.textSnapshotId).toBe(`sha256:${'0'.repeat(64)}`)
     expect(result.warnings.some(warning => warning.includes('persist=false'))).toBe(true)
   })
+
+  it('applies maxChars and maxPages to the external PDF backend output', async () => {
+    await writeFile(path.join(workspace, 'tiny.pdf'), '%PDF-1.4', 'utf8')
+    const subprocess = {
+      spawn: () => ({
+        done: Promise.resolve({ exitCode: 0, signal: null }),
+        collected: {
+          stdout: { readFrom: () => ({ text: '123456789', lossy: false }) },
+          stderr: { readFrom: () => ({ text: '', lossy: false }) },
+        },
+      }),
+    }
+    const capped = new DocAnchorRuntime({
+      config: resolveConfig({
+        workspaceRoot: workspace,
+        root: path.join(workspace, '.doc-anchor'),
+        maxChars: 5,
+        pdf: { backend: 'command', command: 'fake {input}' },
+      }),
+      now: () => new Date(AT),
+      subprocess: subprocess as never,
+    })
+    await expect(capped.anchor({ path: 'tiny.pdf', persist: false })).rejects.toThrow(/cap is 5/u)
+
+    const pageCapped = new DocAnchorRuntime({
+      config: resolveConfig({
+        workspaceRoot: workspace,
+        root: path.join(workspace, '.doc-anchor'),
+        maxPages: 1,
+        pdf: { backend: 'command', command: 'fake {input}' },
+      }),
+      now: () => new Date(AT),
+      subprocess: {
+        spawn: () => ({
+          done: Promise.resolve({ exitCode: 0, signal: null }),
+          collected: {
+            stdout: { readFrom: () => ({ text: 'a\fb', lossy: false }) },
+            stderr: { readFrom: () => ({ text: '', lossy: false }) },
+          },
+        }),
+      } as never,
+    })
+    await expect(pageCapped.anchor({ path: 'tiny.pdf', persist: false })).rejects.toThrow(/pages, the limit is 1/u)
+  })
 })
 
 describe('buildAnchors', () => {
@@ -222,6 +266,14 @@ describe('locate', () => {
     expect(hits).toHaveLength(1)
     expect(text.slice(hits[0]!.charStart, hits[0]!.charEnd)).toBe('İstanbul')
     expect(hits[0]!.charEnd).toBeLessThanOrEqual(text.length)
+  })
+
+  it('refuses to read a tampered text snapshot', async () => {
+    const rt = runtime()
+    const result = await rt.anchor({ path: 'paper.md' })
+    const hash = result.textSnapshotId.slice('sha256:'.length)
+    await writeFile(path.join(workspace, '.doc-anchor', 'store', 'objects', hash), 'tampered', 'utf8')
+    await expect(rt.locate({ textSnapshotId: result.textSnapshotId, query: 'tampered' })).rejects.toMatchObject({ code: 'STORE_ERROR' })
   })
 })
 

@@ -122,9 +122,36 @@ interface OpenTable {
   readonly rows: string[][]
   headerRow: boolean
   row: string[]
+  /** Text accumulator for the currently open <td>/<th>, when any. */
+  cell: string | undefined
   /** True while every cell of the current row has been a `<th>`. */
   rowAllTh: boolean
   label?: string
+}
+
+/**
+ * Find the '>' that closes a tag, skipping quoted attribute values and HTML
+ * comments. Returns undefined when the '<' is not a complete tag opener.
+ */
+function tagEndOf(source: string, start: number): number | undefined {
+  if (source.startsWith('<!--', start)) {
+    const end = source.indexOf('-->', start + 4)
+    return end === -1 ? undefined : end + 2
+  }
+  let quote: string | undefined
+  for (let index = start + 1; index < source.length; index += 1) {
+    const char = source[index]!
+    if (quote !== undefined) {
+      if (char === quote) quote = undefined
+      continue
+    }
+    if (char === '"' || char === "'") {
+      quote = char
+      continue
+    }
+    if (char === '>') return index
+  }
+  return undefined
 }
 
 /**
@@ -155,16 +182,30 @@ export function extractHtml(input: ExtractInput): ExtractedDoc {
     heading = undefined
   }
 
-  const tagPattern = /<([^>]*)>/gu
-  for (const match of source.matchAll(tagPattern)) {
-    const textNode = source.slice(cursor, match.index)
-    cursor = match.index + match[0].length
+  let scan = 0
+  while (scan < source.length) {
+    const tagStart = source.indexOf('<', scan)
+    if (tagStart === -1) break
+    const nextChar = source[tagStart + 1]
+    if (nextChar === undefined || !/[A-Za-z!/?]/u.test(nextChar)) {
+      scan = tagStart + 1
+      continue
+    }
+    const tagEnd = tagEndOf(source, tagStart)
+    if (tagEnd === undefined) {
+      scan = tagStart + 1
+      continue
+    }
+    const textNode = source.slice(cursor, tagStart)
+    cursor = tagEnd + 1
+    scan = cursor
     if (skipDepth === 0 && textNode !== '') {
-      builder.push(decodeEntities(textNode))
-      if (table !== undefined && captionStart === undefined) table.row.push(decodeEntities(textNode))
+      const decoded = decodeEntities(textNode)
+      builder.push(decoded)
+      if (table !== undefined && captionStart === undefined && table.cell !== undefined) table.cell += decoded
     }
 
-    const raw = match[1] ?? ''
+    const raw = source.slice(tagStart + 1, tagEnd)
     if (raw.startsWith('!') || raw.startsWith('?')) continue // doctype / processing instruction
     const closing = raw.startsWith('/')
     const nameMatch = /^\s*\/?\s*([a-zA-Z][a-zA-Z0-9-]*)/u.exec(raw)
@@ -223,15 +264,22 @@ export function extractHtml(input: ExtractInput): ExtractedDoc {
         }
       } else if (LINE_TAGS.has(tag)) {
         if (tag === 'tr' && table !== undefined) {
+          if (table.cell !== undefined) {
+            table.row.push(table.cell.trim())
+            table.cell = undefined
+          }
           if (table.rows.length === 0 && table.rowAllTh && table.row.length > 0) table.headerRow = true
-          table.rows.push(table.row.map(cell => cell.trim()).filter(cell => cell !== ''))
+          table.rows.push(table.row)
           table.row = []
           table.rowAllTh = true
           builder.newline()
         }
         builder.newline()
       } else if (tag === 'td' || tag === 'th') {
-        if (table !== undefined) table.row.push(' ')
+        if (table !== undefined && table.cell !== undefined) {
+          table.row.push(table.cell.trim())
+          table.cell = undefined
+        }
         builder.push(' ')
       }
       continue
@@ -240,13 +288,13 @@ export function extractHtml(input: ExtractInput): ExtractedDoc {
     if (tag === 'td' || tag === 'th') {
       if (table !== undefined) {
         if (tag === 'td') table.rowAllTh = false
-        table.row.push(' ')
+        table.cell = ''
       }
       continue
     }
     if (tag === 'table') {
       builder.blank()
-      table = { start: builder.length, rows: [], headerRow: false, row: [], rowAllTh: true }
+      table = { start: builder.length, rows: [], headerRow: false, row: [], rowAllTh: true, cell: undefined }
       continue
     }
     if (tag === 'caption' && table !== undefined) {

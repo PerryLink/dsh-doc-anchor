@@ -108,7 +108,7 @@ export function makeDocAnchorTool(runtime: DocAnchorRuntime) {
           `original ${result.snapshotId}`,
           `text     ${result.textSnapshotId} (anchors index into this snapshot)`,
         ]
-        if (result.truncated) lines.push('note: anchors were capped; the full set is in the REP record')
+        if (result.truncated) lines.push('note: anchors were capped; the REP record stores only this capped anchor set')
         if (result.injectionSuspected) lines.push('WARNING: prompt_injection_suspected — instruction-like text was treated as data, never executed')
         for (const warning of result.warnings) lines.push(`warning: ${warning}`)
         if (result.recordPath !== undefined) lines.push(`record ${result.recordPath}`)

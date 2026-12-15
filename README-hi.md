@@ -6,7 +6,7 @@
 
 # dsh-doc-anchor
 
-वर्तमान संस्करण `0.2.16`।
+वर्तमान संस्करण `0.2.17`।
 
 **PDF / HTML / LaTeX / Markdown दस्तावेज़ों को DeepSeek Harness के लिए ढूँढे जा सकने वाली एविडेंस सतहों में बदलता है।**
 
@@ -15,7 +15,7 @@
 [English](README.md) · [简体中文](README-zh.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
-[![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24.9-brightgreen.svg)]()
+[![Node](https://img.shields.io/badge/node-%5E22.19.0%20%7C%7C%20%3E%3D24.9.0-brightgreen.svg)]()
 [![DSH plugin](https://img.shields.io/badge/dsh--plugin-✅-green)](https://github.com/topics/dsh-plugin)
 
 </div>
@@ -52,9 +52,9 @@ README का hero अब **वास्तविक टूल-परिणा�
 
 | | |
 |---|---|
-| DeepSeek Harness | **`dsh-v0.3.0-rc.1`** (2026-12-12 को सत्यापित); peer लाइन `>=0.2.1-0 <0.3.0 \|\| >=0.2.2-0 <0.3.0 \|\| >=0.2.3-0 <0.3.0-0` |
+| DeepSeek Harness | `dsh-v0.3.0-rc.1` (2026-12-12 को सत्यापित); `engines.dsh`: `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`; DSH peer श्रेणियाँ `package.json` में हैं। |
 | Node | `^22.19.0 \|\| >=24.9.0` (`24.22.1` पर परीक्षित), केवल ESM |
-| Peers | `@perrylink/dsh-research-core ^0.1.0` (साझा प्रोटोकॉल), `@deepseek-ai/cordis ^4.0.5-alpha.1`, `@deepseek-ai/dsh-tools`, `@deepseek-ai/schemastery ^3.18.5-alpha.1` |
+| Peers | `@perrylink/dsh-research-core ^0.1.0` (साझा प्रोटोकॉल), `@deepseek-ai/cordis ^4.0.5-alpha.1 || ~4.2.0-alpha.4`, `@deepseek-ai/dsh-tools`, `@deepseek-ai/schemastery ^3.18.5-alpha.1 || ~3.20.0-alpha.4` |
 | रनटाइम निर्भरताएँ | **शून्य** |
 
 REP core पैकेज एक **अनिवार्य peer** है (यह साझा प्रोटोकॉल है, कोई सहोदर फ़ीचर प्लगइन नहीं)। दोनों इंस्टॉल करें:
@@ -133,6 +133,7 @@ HTML `<table>` और LaTeX `tabular` संरचनात्मक रूप �
 ## ज्ञात सीमाएँ (v0.1)
 
 - **स्कैन किए गए PDF** में कोई टेक्स्ट लेयर नहीं होती → अंतर्निहित बैकएंड के साथ `PARSE_FAILED`। वैकल्पिक बाहरी बैकएंड स्पष्ट एस्केप हैच है; यह कभी साथ नहीं आता और इसकी विफलताएँ रिपोर्ट होती हैं, चुपचाप कमज़ोर नहीं की जातीं।
+- **PDF ऑब्जेक्ट स्ट्रीम और इंक्रीमेंटल अपडेट** फ़ाइल क्रम में पढ़े जाते हैं (`/ObjStm` समर्थित है और बाद वाली पुनर्परिभाषा जीतती है); असमर्थित स्ट्रीम फ़िल्टर, एन्क्रिप्टेड फ़ाइलें और विकृत ऑब्जेक्ट स्ट्रीम चुपचाप कटा टेक्स्ट लौटाने के बजाय निदान के साथ विफल होते हैं। बाहरी PDF आउटपुट भी `maxPages` और `maxChars` के अधीन है।
 - **सत्यापित:** 2026-11-10, Ubuntu 24.04 पर poppler `pdftotext` 24.02.0, दोनों `pdftotext` और `command` बैकएंड, दो-पेज का सिंथेटिक PDF → `p.1`/`p.2` पेज एंकर, और बिना टेक्स्ट वाला PDF बंद रूप में विफल होता है। OCR स्वयं परीक्षित नहीं हुआ (कोई OCR बाइनरी इंस्टॉल नहीं थी; कोई साथ नहीं आती)।
 - **`ToUnicode` के बिना CID फ़ॉन्ट** प्रतिस्थापन अक्षरों के रूप में रेंडर होते हैं; प्रति पेज एक चेतावनी दी जाती है।
 - **PDF टेबल** पुनर्निर्मित नहीं होतीं।

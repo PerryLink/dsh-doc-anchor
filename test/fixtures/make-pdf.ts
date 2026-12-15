@@ -20,6 +20,8 @@ export interface PdfPageInput {
   readonly cmap?: boolean
   /** Emit a page with an empty content stream (a "scan"). */
   readonly empty?: boolean
+  /** Raw content stream (overrides lines); used to exercise specific operators. */
+  readonly raw?: string
 }
 
 /** Escape a literal PDF string. */
@@ -29,6 +31,7 @@ function escapeLiteral(text: string): string {
 
 /** Build one page's content stream body. */
 function contentFor(page: PdfPageInput): string {
+  if (page.raw !== undefined) return page.raw
   if (page.empty === true) return ''
   const parts = ['BT', '/F1 12 Tf', '72 720 Td']
   for (const [index, line] of page.lines.entries()) {
@@ -102,5 +105,39 @@ export function buildPdf(pages: readonly PdfPageInput[], options: { encrypt?: bo
     chunks.push(`${fontObjectNumber} 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>\nendobj\n`)
   }
   chunks.push(`trailer\n<< /Root 1 0 R /Size 100${options.encrypt === true ? ' /Encrypt << /Filter /Standard >>' : ''} >>\n%%EOF\n`)
+  return Buffer.from(chunks.join(''), 'latin1')
+}
+
+/**
+ * Build a minimal PDF 1.5-style file whose catalog, page tree, page and font
+ * live inside a compressed `/Type /ObjStm` object stream; the content stream
+ * stays a top-level object as the PDF spec requires.
+ * @param text - the single line of text to draw.
+ * @returns the PDF bytes.
+ */
+export function buildObjStmPdf(text: string): Buffer {
+  const embedded: Array<[number, string]> = [
+    [1, '<< /Type /Catalog /Pages 2 0 R >>'],
+    [2, '<< /Type /Pages /Kids [10 0 R] /Count 1 >>'],
+    [10, '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 80 0 R >> >> /Contents 40 0 R >>'],
+    [80, '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>'],
+  ]
+  const offsets: number[] = []
+  let cursor = 0
+  for (const [, body] of embedded) {
+    offsets.push(cursor)
+    cursor += Buffer.byteLength(body, 'latin1') + 1
+  }
+  const header = `${embedded.map(([num], index) => `${num} ${offsets[index]}`).join(' ')} `
+  const first = header.length
+  const streamContent = Buffer.from(header + embedded.map(([, body]) => body).join('\n') + '\n', 'latin1')
+  const compressed = deflateSync(streamContent)
+  const content = `BT /F1 12 Tf 72 720 Td (${escapeLiteral(text)}) Tj ET\n`
+  const chunks = [
+    '%PDF-1.5\n',
+    `90 0 obj\n<< /Type /ObjStm /N ${embedded.length} /First ${first} /Filter /FlateDecode /Length ${compressed.byteLength} >>\nstream\n${compressed.toString('latin1')}\nendstream\nendobj\n`,
+    `40 0 obj\n<< /Length ${Buffer.byteLength(content, 'latin1')} >>\nstream\n${content}endstream\nendobj\n`,
+    'trailer\n<< /Root 1 0 R >>\n%%EOF\n',
+  ]
   return Buffer.from(chunks.join(''), 'latin1')
 }

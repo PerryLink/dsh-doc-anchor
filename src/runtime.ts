@@ -11,6 +11,7 @@
  */
 
 import { mkdir, readFile, realpath, stat, writeFile } from 'node:fs/promises'
+import { createHash } from 'node:crypto'
 import path from 'node:path'
 import {
   EvidenceStore,
@@ -57,6 +58,17 @@ export class DocAnchorError extends Error {
     this.name = 'DocAnchorError'
     this.code = code
     this.detail = detail
+  }
+}
+
+/** Re-hash snapshot bytes and refuse to serve a tampered snapshot. */
+function assertSnapshotIntegrity(snapshotId: HashRef, bytes: Uint8Array): void {
+  const actual = `sha256:${createHash('sha256').update(bytes).digest('hex')}`
+  if (actual !== snapshotId) {
+    throw new DocAnchorError(
+      'STORE_ERROR',
+      `snapshot ${snapshotId} failed its integrity check (bytes no longer hash to the recorded address); refusing to read it`,
+    )
   }
 }
 
@@ -417,6 +429,12 @@ export class DocAnchorRuntime {
           maxChars: this.config.maxChars,
         })
       }
+      if (doc.pages.length > this.config.maxPages) {
+        throw new DocParseError('parse_failed', `document has ${doc.pages.length} pages, the limit is ${this.config.maxPages}`)
+      }
+      if (doc.text.length > this.config.maxChars) {
+        throw new DocParseError('parse_failed', `extracted text is ${doc.text.length} characters, the cap is ${this.config.maxChars}; refusing to truncate silently`)
+      }
     } catch (error) {
       if (error instanceof DocParseError) throw fromParseError(error)
       throw error
@@ -576,6 +594,7 @@ export class DocAnchorRuntime {
     }
     const view = await port.getSnapshot(textSnapshotId)
     if (view === undefined) throw new DocAnchorError('EVIDENCE_UNKNOWN', `unknown snapshot ${textSnapshotId}`)
+    assertSnapshotIntegrity(textSnapshotId, view.bytes)
     const text = Buffer.from(view.bytes).toString('utf8')
     const haystack = request.ignoreCase === true ? text.toLowerCase() : text
     const needle = request.ignoreCase === true ? request.query.toLowerCase() : request.query
@@ -655,6 +674,7 @@ export class DocAnchorRuntime {
       if (original === undefined) throw new DocAnchorError('EVIDENCE_UNKNOWN', 'the evidence binds no snapshot')
       const view = await port.getSnapshot(original)
       if (view === undefined) throw new DocAnchorError('EVIDENCE_UNKNOWN', `unknown snapshot ${original}`)
+      assertSnapshotIntegrity(original, view.bytes)
       bytes = Buffer.from(view.bytes)
       mediaType = view.snapshot.mediaType
       name = path.basename(evidence.sourceRef.id)
