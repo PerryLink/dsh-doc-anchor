@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.2.18] - 2026-12-15
+
+### Fixed
+
+- Docs: document whole-document buffering (maxBytes, non-streaming parsing) and the absence of full xref/Extends traversal in all five READMEs. No code/API change.
+
 ## [0.2.17] - 2026-12-15
 
 ### Fixed
