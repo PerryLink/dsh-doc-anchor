@@ -134,6 +134,8 @@ Invalid values fail loud at mount (e.g. `maxAnchors > 500`, `recordDir` containi
 
 - **Scanned PDFs** have no text layer → `PARSE_FAILED` with the built-in backend. The optional external backend is the explicit escape hatch; it is never bundled and its failures are reported, not silently degraded.
 - **PDF object streams and incremental updates** are read in file order (`/ObjStm` is supported and a later redefinition wins); unsupported stream filters, encrypted files and malformed object streams fail with a diagnostic instead of silently returning truncated text. External PDF output is also subject to `maxPages` and `maxChars`.
+- **Whole-document buffering.** A document (including a PDF) is read into memory before parsing, bounded by `maxBytes` (default 100 MiB); parsing is not streaming.
+- **No full xref/Extends traversal.** Object streams and incremental updates are read in file order; a complete cross-reference table or `/Extends` chain is not reconstructed, so unusual PDFs may fail with a parse diagnostic.
 - **Verified:** 2026-11-10, poppler `pdftotext` 24.02.0 on Ubuntu 24.04, both `pdftotext` and `command` backends, a two-page synthetic PDF → `p.1`/`p.2` page anchors, and a no-text PDF fails closed. OCR itself was not tested (no OCR binary was installed; none is bundled).
 - **CID fonts without `ToUnicode`** render as replacement characters; a warning is emitted per page.
 - **PDF tables** are not reconstructed.

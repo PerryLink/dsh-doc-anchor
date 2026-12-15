@@ -134,6 +134,8 @@ Los valores inválidos fallan de forma explícita al montar (p. ej. `maxAnchors 
 
 - **Los PDF escaneados** no tienen capa de texto → `PARSE_FAILED` con el backend integrado. El backend externo opcional es la vía de escape explícita; nunca se empaqueta y sus fallos se reportan, no se degradan en silencio.
 - **Flujos de objetos PDF y actualizaciones incrementales** se leen en orden de archivo (se admite `/ObjStm` y gana la redefinición posterior); filtros de flujo no admitidos, archivos cifrados y flujos de objetos mal formados fallan con un diagnóstico en lugar de devolver texto truncado en silencio. La salida PDF externa también respeta `maxPages` y `maxChars`.
+- **Documento completo en memoria.** Un documento (incluido un PDF) se lee en memoria antes de analizarlo, acotado por `maxBytes` (100 MiB por defecto); el análisis no es en streaming.
+- **Sin recorrido completo de xref/Extends.** Los flujos de objetos y las actualizaciones incrementales se leen en orden de archivo; no se reconstruye una tabla de referencias cruzadas completa ni una cadena `/Extends`, así que los PDF inusuales pueden fallar con un diagnóstico de análisis.
 - **Verificado:** 2026-11-10, poppler `pdftotext` 24.02.0 en Ubuntu 24.04, ambos backends `pdftotext` y `command`, un PDF sintético de dos páginas → anclas de página `p.1`/`p.2`, y un PDF sin texto falla de forma cerrada. El OCR en sí no se probó (no se instaló ningún binario de OCR; ninguno se empaqueta).
 - **Fuentes CID sin `ToUnicode`** se renderizan como caracteres de reemplazo; se emite una advertencia por página.
 - **Las tablas PDF** no se reconstruyen.
