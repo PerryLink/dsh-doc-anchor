@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+## [0.2.22] - 2026-12-19
+
+- **Trusted Publishing 验证发布（修复版本载体）**：将 `src/version.ts` 的 VERSION 常量从 `0.2.19` 同步为 `0.2.22`（与 package.json/README 一致）；0.2.21/0.1.20 验证构建因该常量未同步导致 Gate 失败、未发布 npm；其余无代码/依赖变化。
+
 ## [0.2.21] - 2026-12-19
 
 - **修复版本载体并重试 Trusted Publishing 验证发布**：同步 `src/version.ts` 的 VERSION 常量到 0.2.21（上一验证版 0.2.20 因 VERSION 常量与 package.json 不一致导致 Gate 失败、未发布 npm）；其余无代码/依赖变化。
