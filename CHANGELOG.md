@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+## [0.2.21] - 2026-12-19
+
+- **修复版本载体并重试 Trusted Publishing 验证发布**：同步 `src/version.ts` 的 VERSION 常量到 0.2.21（上一验证版 0.2.20 因 VERSION 常量与 package.json 不一致导致 Gate 失败、未发布 npm）；其余无代码/依赖变化。
+
 ## [0.2.20] - 2026-12-19
 
 - **Trusted Publishing verification release**: 本版仅版本号/文档更新，无代码或依赖变更；用于验证 npm Trusted Publisher（OIDC）配置生效并生成 provenance。
