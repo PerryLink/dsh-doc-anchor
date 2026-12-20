@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.2.26] - 2026-12-20
+
+### Fixed
+
+- **The token fallback now leaves the release run green.** Marked the OIDC publish step `continue-on-error: true`; when OIDC fails, the guarded NPM_TOKEN fallback runs and determines the job result. Primary OIDC publishing was already used by the preceding release; no runtime code or dependency changes.
+
 ## [0.2.25] - 2026-12-20
 
 ### Fixed

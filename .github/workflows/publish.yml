@@ -45,13 +45,14 @@ jobs:
           pnpm test
       - name: Publish to npm (OIDC trusted publishing)
         id: publish-oidc
+        continue-on-error: true
         shell: bash
         run: |
           v="$(node -p "require('./package.json').version")"
           test "${GITHUB_REF_NAME}" = "v$v"
           npm publish --provenance --access public
       - name: Publish fallback with NPM_TOKEN
-        if: failure() && steps.publish-oidc.outcome == 'failure'
+        if: steps.publish-oidc.outcome == 'failure'
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
           NPM_CONFIG_REGISTRY: https://registry.npmjs.org/
