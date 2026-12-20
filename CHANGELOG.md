@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+## [0.2.23] - 2026-12-20
+
+- Add v2 modules, tests and main-entry wiring.
+
+
 ## [0.2.22] - 2026-12-19
 
 - **Trusted Publishing 验证发布（修复版本载体）**：将 `src/version.ts` 的 VERSION 常量从 `0.2.19` 同步为 `0.2.22`（与 package.json/README 一致）；0.2.21/0.1.20 验证构建因该常量未同步导致 Gate 失败、未发布 npm；其余无代码/依赖变化。

@@ -6,7 +6,7 @@
 
 # dsh-doc-anchor
 
-当前版本 `0.2.22`。
+当前版本 `0.2.23`。
 
 **把 PDF / HTML / LaTeX / Markdown 文档变成 DeepSeek Harness 里可定位的证据。**
 
