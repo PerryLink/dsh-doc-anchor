@@ -6,7 +6,7 @@
 
 # dsh-doc-anchor
 
-Versión actual `0.2.26`.
+Versión actual `0.2.27`.
 
 **Convierte documentos PDF / HTML / LaTeX / Markdown en superficies de evidencia localizables para DeepSeek Harness.**
 

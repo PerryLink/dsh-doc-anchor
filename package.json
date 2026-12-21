@@ -1,6 +1,6 @@
 {
   "name": "dsh-doc-anchor",
-  "version": "0.2.26",
+  "version": "0.2.27",
   "description": "Turn PDF/HTML/LaTeX/Markdown documents into locatable evidence surfaces for DeepSeek Harness: content-addressed snapshots of raw bytes and text, page/section/paragraph/char anchors, table grids and REP v1 records. Produces citable coordinates without judging text.",
   "author": "PerryLink contributors",
   "repository": {
