@@ -4,7 +4,7 @@
 # the profile load loudly. Documents are read from the workspace and snapshots
 # are written under `root`, so the plugin never touches anything outside it.
 - insert:
-    - id: dsh-doc-anchor
+    - id: perrylink-doc-anchor
       name: dsh-doc-anchor
       config:
         # Master switch. On by default; `false` mounts no tools at all.
