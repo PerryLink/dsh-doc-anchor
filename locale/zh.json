@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "文档证据锚点",
-    "description": "把 PDF / HTML / LaTeX / Markdown 文档变成可定位的证据。它不做阅读器、渲染或翻译——只提供坐标、不可变快照，以及一份任何人都能复核的证据记录。"
+    "description": "将 PDF、HTML、LaTeX 与 Markdown 文档转化为可定位的证据表面，生成原始字节与提取文本双重不可变快照、页/节/段/字符锚点与 REP v1 证据记录。",
+    "detail": "提供 doc_anchor、doc_locate 与 doc_tables 三个确定性工具，支持原文精确字符偏移定位与 HTML/LaTeX 表格结构解析。"
   }
 }
