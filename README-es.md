@@ -6,7 +6,7 @@
 
 # dsh-doc-anchor
 
-Versión actual `0.2.27`.
+Versión actual `0.2.28`.
 
 **Convierte documentos PDF / HTML / LaTeX / Markdown en superficies de evidencia localizables para DeepSeek Harness.**
 
@@ -28,7 +28,7 @@ Versión actual `0.2.27`.
 
 - Dos snapshots inmutables por documento: los **bytes originales** y el **texto extraído**.
 - Localizadores dentro del texto extraído: **rangos de página** (PDF), **secciones** (encabezados), **tablas**, **párrafos**, más offsets de carácter exactos.
-- Un **registro de evidencia REP v1** (`@perrylink/dsh-research-core`) para que `claim-check`, `cite-verify`, `statcheck` y `research-report` puedan citar el documento sin confiar en un resumen.
+- Un **registro de evidencia REP v1** (`dsh-research-core`) para que `claim-check`, `cite-verify`, `statcheck` y `research-report` puedan citar el documento sin confiar en un resumen.
 - Ayudantes opcionales: `doc_locate` (encontrar una cita literal) y `doc_tables` (leer las rejillas de tabla de vuelta).
 
 <picture>
@@ -54,13 +54,13 @@ El hero del README es ahora una **captura real de la tarjeta de resultado de la 
 |---|---|
 | DeepSeek Harness | `dsh-v0.3.0-rc.4` (verificado 2026-12-18); `engines.dsh`: `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`; los rangos de peers DSH están en `package.json`. |
 | Node | `^22.19.0 \|\| >=24.9.0` (probado en `24.22.1`), solo ESM |
-| Peers | `@perrylink/dsh-research-core ^0.1.0` (protocolo compartido), `@deepseek-ai/cordis ^4.0.5-alpha.1 || ~4.2.0-alpha.4`, `@deepseek-ai/dsh-tools`, `@deepseek-ai/schemastery ^3.18.5-alpha.1 || ~3.20.0-alpha.4` |
+| Peers | `dsh-research-core ^0.1.0` (protocolo compartido), `@deepseek-ai/cordis ^4.0.5-alpha.1 || ~4.2.0-alpha.4`, `@deepseek-ai/dsh-tools`, `@deepseek-ai/schemastery ^3.18.5-alpha.1 || ~3.20.0-alpha.4` |
 | Dependencias de runtime | **cero** |
 
 El paquete core REP es un **peer obligatorio** (es el protocolo compartido, no un plugin hermano de funcionalidad). Instala ambos:
 
 ```sh
-dsh plugin --profile <name> add @perrylink/dsh-research-core dsh-doc-anchor
+dsh plugin --profile <name> add dsh-research-core dsh-doc-anchor
 dsh --profile <name> --dump-config | grep -E "dsh-research-core|dsh-doc-anchor"
 dsh plugin --profile <name> remove dsh-doc-anchor
 ```

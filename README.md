@@ -6,7 +6,7 @@
 
 # dsh-doc-anchor
 
-Current version `0.2.27`.
+Current version `0.2.28`.
 
 **Turn PDF / HTML / LaTeX / Markdown documents into locatable evidence surfaces for DeepSeek Harness.**
 
@@ -28,7 +28,7 @@ Current version `0.2.27`.
 
 - Two immutable snapshots per document: the **original bytes** and the **extracted text**.
 - Locators into the extracted text: **page ranges** (PDF), **sections** (headings), **tables**, **paragraphs**, plus exact char offsets.
-- A **REP v1 evidence record** (`@perrylink/dsh-research-core`) so `claim-check`, `cite-verify`, `statcheck` and `research-report` can cite the document without trusting a summary.
+- A **REP v1 evidence record** (`dsh-research-core`) so `claim-check`, `cite-verify`, `statcheck` and `research-report` can cite the document without trusting a summary.
 - Optional helpers: `doc_locate` (find a verbatim quote), `doc_tables` (read table grids back).
 
 <picture>
@@ -54,13 +54,13 @@ The README hero is now a **real tool-result-card screenshot**, `docs/assets/dsh-
 |---|---|
 | DeepSeek Harness | `dsh-v0.3.0-rc.4` (verified 2026-12-18); `engines.dsh`: `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`; DSH peer package ranges are in `package.json`. |
 | Node | `^22.19.0 \|\| >=24.9.0` (tested on `24.22.1`), ESM only |
-| Peers | `@perrylink/dsh-research-core ^0.1.0` (shared protocol), `@deepseek-ai/cordis ^4.0.5-alpha.1 || ~4.2.0-alpha.4`, `@deepseek-ai/dsh-tools`, `@deepseek-ai/schemastery ^3.18.5-alpha.1 || ~3.20.0-alpha.4` |
+| Peers | `dsh-research-core ^0.1.0` (shared protocol), `@deepseek-ai/cordis ^4.0.5-alpha.1 || ~4.2.0-alpha.4`, `@deepseek-ai/dsh-tools`, `@deepseek-ai/schemastery ^3.18.5-alpha.1 || ~3.20.0-alpha.4` |
 | Runtime dependencies | **zero** |
 
 The REP core package is a **required peer** (it is the shared protocol, not a sibling feature plugin). Install both:
 
 ```sh
-dsh plugin --profile <name> add @perrylink/dsh-research-core dsh-doc-anchor
+dsh plugin --profile <name> add dsh-research-core dsh-doc-anchor
 dsh --profile <name> --dump-config | grep -E "dsh-research-core|dsh-doc-anchor"
 dsh plugin --profile <name> remove dsh-doc-anchor
 ```

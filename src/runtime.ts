@@ -25,7 +25,7 @@ import {
   type HashRef,
   type ResearchRecord,
   type Snapshot,
-} from '@perrylink/dsh-research-core'
+} from 'dsh-research-core'
 import type { ResolvedConfig } from './config.ts'
 import { detectMediaType, extractDocument, DocParseError } from './extract/index.ts'
 import { extractPdfWithCommand, type SubprocessSeam } from './extract/pdf-command.ts'

@@ -6,7 +6,7 @@
 
 # dsh-doc-anchor
 
-当前版本 `0.2.27`。
+当前版本 `0.2.28`。
 
 **把 PDF / HTML / LaTeX / Markdown 文档变成 DeepSeek Harness 里可定位的证据。**
 
@@ -28,7 +28,7 @@
 
 - 每份文档保留两份不可变快照：**原始字节**与**抽取文本**。
 - 对抽取文本提供这些定位方式：**页码区间**（PDF）、**章节**（标题）、**表格**、**段落**，以及精确的字符偏移。
-- 生成一条 **REP v1 证据记录**（`@perrylink/dsh-research-core`），使 `claim-check`、`cite-verify`、`statcheck` 与 `research-report` 能够在不信任摘要的前提下引用该文档。
+- 生成一条 **REP v1 证据记录**（`dsh-research-core`），使 `claim-check`、`cite-verify`、`statcheck` 与 `research-report` 能够在不信任摘要的前提下引用该文档。
 - 可选的辅助工具：`doc_locate`（查找逐字引文）与 `doc_tables`（读回表格网格）。
 
 <picture>
@@ -54,13 +54,13 @@ README 的 hero 已换成**真实工具结果截图** `docs/assets/dsh-doc-ancho
 |---|---|
 | DeepSeek Harness | `dsh-v0.3.0-rc.4`（最近核验 2026-12-18）；`engines.dsh`：`>=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`；DSH peer 包范围见 `package.json`。 |
 | Node | `^22.19.0 \|\| >=24.9.0`（实测 `24.22.1`），仅 ESM |
-| Peer | `@perrylink/dsh-research-core ^0.1.0`（共享协议）、`@deepseek-ai/cordis ^4.0.5-alpha.1 || ~4.2.0-alpha.4`、`@deepseek-ai/dsh-tools`、`@deepseek-ai/schemastery ^3.18.5-alpha.1 || ~3.20.0-alpha.4` |
+| Peer | `dsh-research-core ^0.1.0`（共享协议）、`@deepseek-ai/cordis ^4.0.5-alpha.1 || ~4.2.0-alpha.4`、`@deepseek-ai/dsh-tools`、`@deepseek-ai/schemastery ^3.18.5-alpha.1 || ~3.20.0-alpha.4` |
 | 运行时依赖 | **零** |
 
 REP core 包是**必需的 peer**（它是共享协议，而不是同级的另一个功能插件）。两个包需要一起安装：
 
 ```sh
-dsh plugin --profile <name> add @perrylink/dsh-research-core dsh-doc-anchor
+dsh plugin --profile <name> add dsh-research-core dsh-doc-anchor
 dsh --profile <name> --dump-config | grep -E "dsh-research-core|dsh-doc-anchor"
 dsh plugin --profile <name> remove dsh-doc-anchor
 ```

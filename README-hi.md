@@ -6,7 +6,7 @@
 
 # dsh-doc-anchor
 
-वर्तमान संस्करण `0.2.27`।
+वर्तमान संस्करण `0.2.28`।
 
 **PDF / HTML / LaTeX / Markdown दस्तावेज़ों को DeepSeek Harness के लिए ढूँढे जा सकने वाली एविडेंस सतहों में बदलता है।**
 
@@ -28,7 +28,7 @@
 
 - प्रति दस्तावेज़ दो अपरिवर्तनीय स्नैपशॉट: **मूल बाइट्स** और **निकाला गया पाठ**।
 - निकाले गए पाठ में लोकेटर: **पेज रेंज** (PDF), **सेक्शन** (शीर्षक), **टेबल**, **पैराग्राफ**, और सटीक अक्षर ऑफ़सेट।
-- एक **REP v1 एविडेंस रिकॉर्ड** (`@perrylink/dsh-research-core`) ताकि `claim-check`, `cite-verify`, `statcheck` और `research-report` किसी सारांश पर भरोसा किए बिना दस्तावेज़ को उद्धृत कर सकें।
+- एक **REP v1 एविडेंस रिकॉर्ड** (`dsh-research-core`) ताकि `claim-check`, `cite-verify`, `statcheck` और `research-report` किसी सारांश पर भरोसा किए बिना दस्तावेज़ को उद्धृत कर सकें।
 - वैकल्पिक सहायक: `doc_locate` (शब्दशः उद्धरण खोजना) और `doc_tables` (टेबल ग्रिड वापस पढ़ना)।
 
 <picture>
@@ -54,13 +54,13 @@ README का hero अब **वास्तविक टूल-परिणा�
 |---|---|
 | DeepSeek Harness | `dsh-v0.3.0-rc.4` (2026-12-18 को सत्यापित); `engines.dsh`: `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`; DSH peer श्रेणियाँ `package.json` में हैं। |
 | Node | `^22.19.0 \|\| >=24.9.0` (`24.22.1` पर परीक्षित), केवल ESM |
-| Peers | `@perrylink/dsh-research-core ^0.1.0` (साझा प्रोटोकॉल), `@deepseek-ai/cordis ^4.0.5-alpha.1 || ~4.2.0-alpha.4`, `@deepseek-ai/dsh-tools`, `@deepseek-ai/schemastery ^3.18.5-alpha.1 || ~3.20.0-alpha.4` |
+| Peers | `dsh-research-core ^0.1.0` (साझा प्रोटोकॉल), `@deepseek-ai/cordis ^4.0.5-alpha.1 || ~4.2.0-alpha.4`, `@deepseek-ai/dsh-tools`, `@deepseek-ai/schemastery ^3.18.5-alpha.1 || ~3.20.0-alpha.4` |
 | रनटाइम निर्भरताएँ | **शून्य** |
 
 REP core पैकेज एक **अनिवार्य peer** है (यह साझा प्रोटोकॉल है, कोई सहोदर फ़ीचर प्लगइन नहीं)। दोनों इंस्टॉल करें:
 
 ```sh
-dsh plugin --profile <name> add @perrylink/dsh-research-core dsh-doc-anchor
+dsh plugin --profile <name> add dsh-research-core dsh-doc-anchor
 dsh --profile <name> --dump-config | grep -E "dsh-research-core|dsh-doc-anchor"
 dsh plugin --profile <name> remove dsh-doc-anchor
 ```
