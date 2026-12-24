@@ -31,7 +31,7 @@ describe('package contract', () => {
     expect(pkg['files']).toContain('lib')
     expect(pkg['files']).toContain('cordis.patch.yml')
     const engines = pkg['engines'] as Record<string, string>
-    expect(engines['dsh']).toBe('>=0.3.0-rc.4 <0.4.0-0')
+    expect(engines['dsh']).toBe('>=0.3.0-rc.4 <0.4.0-0 || >=0.4.0-alpha.1 <0.5.0-0')
     expect(engines['node']).toBe('>=24.9.0 <25')
     // The shared protocol is a required peer, not a sibling feature plugin.
     expect((pkg['peerDependencies'] as Record<string, string>)['dsh-research-core']).toBe('^0.1.0')

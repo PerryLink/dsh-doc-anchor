@@ -64,7 +64,7 @@ Los límites de bytes/páginas/caracteres, backends PDF externos opcionales (`bu
 ## Compatibilidad
 
 <!-- automd:compat -->
-DeepSeek Harness `>= 0.3.0-rc.4` · Node.js `>=24.9.0 <25` · OS: Windows / macOS / Linux · License: Apache-2.0
+DeepSeek Harness `>=0.4.0-alpha.1` · Node.js `>=24.9.0 <25` · OS: Windows / macOS / Linux · License: Apache-2.0
 <!-- automd:compat -->
 
 ## Extensiones y uso avanzado
