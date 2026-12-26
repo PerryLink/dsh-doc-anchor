@@ -26,7 +26,7 @@
 dsh plugin --profile <name> add dsh-research-core dsh-doc-anchor
 ```
 
-对本地 PDF、HTML、LaTeX 或 Markdown 运行 `doc_anchor` 建立证据锚点，再用 `doc_locate` 精确回查原文引述位置，或用 `doc_tables` 读取 HTML/LaTeX 表格网格。
+安装后在对话中直接试一句：`用 doc_anchor 为 ./paper.pdf 建立 REP v1 证据锚点，再用 doc_locate 定位原文“实验方法”`。需要读取 HTML/LaTeX 表格网格时可继续调用 `doc_tables`。
 
 ## 核心能力
 

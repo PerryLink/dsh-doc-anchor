@@ -26,7 +26,7 @@ Install `dsh-research-core` and `dsh-doc-anchor` into your DeepSeek Harness prof
 dsh plugin --profile <name> add dsh-research-core dsh-doc-anchor
 ```
 
-Run `doc_anchor` on a local PDF, HTML, LaTeX, or Markdown file, then call `doc_locate` to find exact character/page offsets for verbatim quotes or `doc_tables` to inspect structured HTML/LaTeX tables.
+Try a first prompt in chat: `Use doc_anchor on ./paper.pdf to build REP v1 anchors, then run doc_locate for "Methods"`. You can also call `doc_tables` to inspect structured HTML or LaTeX tables.
 
 ## Core Capabilities
 

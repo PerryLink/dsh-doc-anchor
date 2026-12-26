@@ -205,6 +205,11 @@ describe('path safety', () => {
   })
 
   it('rejects a symlink that escapes the workspace', async () => {
+    if (process.platform === 'win32') {
+      await symlink(outside, path.join(workspace, 'link-dir'), 'junction')
+      await expect(runtime().anchor({ path: 'link-dir/secret.txt' })).rejects.toMatchObject({ code: 'PATH_ESCAPE' })
+      return
+    }
     await symlink(path.join(outside, 'secret.txt'), path.join(workspace, 'link.txt'))
     await expect(runtime().anchor({ path: 'link.txt' })).rejects.toMatchObject({ code: 'PATH_ESCAPE' })
   })
