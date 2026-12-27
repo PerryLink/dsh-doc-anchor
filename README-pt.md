@@ -4,7 +4,7 @@
 
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE) [![Node](https://img.shields.io/badge/node-%5E22.19.0%20%7C%7C%20%3E%3D24.9.0-brightgreen.svg)]() [![DSH plugin](https://img.shields.io/badge/dsh--plugin-✅-green)](https://github.com/topics/dsh-plugin)
 
-[English](README.md) | [简体中文](README-zh.md) | [Español](README-es.md) | Português | [हिन्दी](README-hi.md)
+[English](README-en.md) | [简体中文](README-zh.md) | [Español](README-es.md) | Português | [हिन्दी](README-hi.md)
 
 ![dsh-doc-anchor real tool-result card in DeepSeek Harness Web UI](docs/assets/dsh-doc-anchor-tool-card-2026-12-13.png)
 
@@ -64,7 +64,7 @@ Limites de bytes/páginas/caracteres, backends PDF externos opcionais (`builtin`
 ## Compatibilidade
 
 <!-- automd:compat -->
-DeepSeek Harness `>=0.4.0-rc.1` · Node.js `>=24.9.0 <25` · OS: Windows / macOS / Linux · License: Apache-2.0
+DeepSeek Harness `>=0.4.0-rc.1` · Node.js `>=24.9.0 <25 || >=26.13.1` · OS: Windows / macOS / Linux · License: Apache-2.0
 <!-- automd:compat -->
 
 ## Extensões e uso avançado
