@@ -37,14 +37,18 @@
     "docs/assets/*",
     "THIRD_PARTY_NOTICES.md",
     "locale/*.json",
-    "icon.png"
+    "icon.png",
+    "README-en.md"
   ],
   "sideEffects": false,
   "dsh": {
     "manifestVersion": 1,
     "bundle": {
       "patch": "./cordis.patch.yml"
-    }
+    },
+    "capabilities": [
+      "tools:register"
+    ]
   },
   "keywords": [
     "dsh-plugin",
@@ -54,7 +58,9 @@
     "anchors",
     "provenance",
     "evidence",
-    "rep-v1"
+    "rep-v1",
+    "dsh",
+    "perrylink"
   ],
   "engines": {
     "node": ">=24.9.0 <25",

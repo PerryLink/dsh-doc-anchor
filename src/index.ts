@@ -69,6 +69,7 @@ export { makeDocTablesTool } from './tools/doc-tables.ts'
  * @param config - raw plugin config.
  */
 export function apply(ctx: Context, config: ConfigShape): void {
+  if ((ctx as { fiber?: { signal?: AbortSignal } }).fiber?.signal?.aborted) return
   const resolved = resolveConfig(config)
   const logger = ctx.logger('doc-anchor')
   if (!resolved.enabled) {
@@ -79,6 +80,14 @@ export function apply(ctx: Context, config: ConfigShape): void {
   const runtime = new DocAnchorRuntime({ config: resolved, ...(service === undefined ? {} : { service }) })
   if (service === undefined) {
     logger.info(`ctx.researchEvidence is not mounted; using a local core store under ${resolved.root}`)
+  }
+  if (typeof ctx.inject === 'function') {
+    ctx.inject(['researchEvidence'], (evCtx) => {
+      const live = evCtx.get('researchEvidence') as EvidencePort | undefined
+      if (live === undefined) return
+      runtime.setService(live)
+      evCtx.effect(() => () => { runtime.setService(undefined) }, 'doc-anchor: researchEvidence binding')
+    })
   }
   ctx.effect(() => ctx.tools.register(makeDocAnchorTool(runtime)), 'doc-anchor: doc_anchor tool')
   ctx.effect(() => ctx.tools.register(makeDocLocateTool(runtime)), 'doc-anchor: doc_locate tool')

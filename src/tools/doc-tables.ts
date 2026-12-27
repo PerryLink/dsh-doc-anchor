@@ -56,6 +56,7 @@ export function makeDocTablesTool(runtime: DocAnchorRuntime) {
       '',
       'Rows are capped per table; rowsTruncated tells you when a grid was cut.',
     ].join('\n'),
+    isConcurrencySafe: () => true,
     parameters: {
       evidenceId: { type: 'string', description: 'Evidence id returned by doc_anchor (mutually exclusive with path).' },
       path: { type: 'string', description: 'Workspace-relative or absolute document path (mutually exclusive with evidenceId).' },
@@ -77,7 +78,8 @@ export function makeDocTablesTool(runtime: DocAnchorRuntime) {
         return [{ type: 'text', text: lines.join('\n') }]
       },
     },
-    async execute(args: unknown) {
+    async execute(args: unknown, exec?: { signal?: AbortSignal }) {
+      if (exec?.signal?.aborted) return { ok: false as const, error: { code: 'ABORTED', message: 'doc_tables cancelled' } }
       const request = args as Parameters<DocAnchorRuntime['tables']>[0]
       try {
         const result = await runtime.tables(request)

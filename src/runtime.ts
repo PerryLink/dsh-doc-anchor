@@ -282,7 +282,7 @@ export function buildAnchors(doc: ExtractedDoc, snapshotId: HashRef, maxAnchors:
 export class DocAnchorRuntime {
   readonly config: ResolvedConfig
 
-  readonly #service: EvidencePort | undefined
+  #service: EvidencePort | undefined
   readonly #now: () => Date
   readonly #subprocess: SubprocessSeam | undefined
   #store: EvidenceStore | undefined
@@ -292,6 +292,11 @@ export class DocAnchorRuntime {
     this.#service = options.service
     this.#now = options.now ?? (() => new Date())
     this.#subprocess = options.subprocess
+  }
+
+  /** Bind or release the live `ctx.researchEvidence` service on Cordis reactive mount/unload. */
+  setService(service: EvidencePort | undefined): void {
+    this.#service = service
   }
 
   /** The evidence port (mounted service, else a local core store). */

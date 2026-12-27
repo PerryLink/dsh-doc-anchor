@@ -27,7 +27,7 @@ describe('package contract', () => {
   it('declares the bundle patch, files and the current DSH peer line', async () => {
     const pkg = await readJson(path.join(here, '..', 'package.json'))
     expect(pkg['type']).toBe('module')
-    expect(pkg['dsh']).toEqual({ manifestVersion: 1, bundle: { patch: './cordis.patch.yml' } })
+    expect(pkg['dsh']).toEqual({ manifestVersion: 1, bundle: { patch: './cordis.patch.yml' }, capabilities: ['tools:register'] })
     expect(pkg['files']).toContain('lib')
     expect(pkg['files']).toContain('cordis.patch.yml')
     const engines = pkg['engines'] as Record<string, string>

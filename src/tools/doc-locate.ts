@@ -52,6 +52,7 @@ export function makeDocLocateTool(runtime: DocAnchorRuntime) {
       '',
       'Returns an empty hit list when the quote does not occur — that is a normal answer, not an error.',
     ].join('\n'),
+    isConcurrencySafe: () => true,
     parameters: {
       query: { type: 'string', required: true, description: 'The exact text to locate.' },
       evidenceId: { type: 'string', description: 'Evidence id whose textual snapshot should be searched (also enables page mapping).' },
@@ -72,7 +73,8 @@ export function makeDocLocateTool(runtime: DocAnchorRuntime) {
         return [{ type: 'text', text: lines.join('\n') }]
       },
     },
-    async execute(args: unknown) {
+    async execute(args: unknown, exec?: { signal?: AbortSignal }) {
+      if (exec?.signal?.aborted) return { ok: false as const, error: { code: 'ABORTED', message: 'doc_locate cancelled' } }
       const request = args as Parameters<DocAnchorRuntime['locate']>[0]
       try {
         const hits = await runtime.locate(request)

@@ -63,6 +63,7 @@ export function makeDocAnchorTool(runtime: DocAnchorRuntime) {
       '',
       'Use the returned textSnapshotId with doc_locate to find a quote, and evidenceId with doc_tables to read tables back. `path` is resolved inside the workspace root; traversal and symlink escapes are rejected.',
     ].join('\n'),
+    isConcurrencySafe: (args: unknown) => (args as { persist?: boolean } | undefined)?.persist === false,
     parameters: {
       path: {
         type: 'string',
@@ -115,7 +116,8 @@ export function makeDocAnchorTool(runtime: DocAnchorRuntime) {
         return [{ type: 'text', text: lines.join('\n') }]
       },
     },
-    async execute(args: unknown) {
+    async execute(args: unknown, exec?: { signal?: AbortSignal }) {
+      if (exec?.signal?.aborted) return { ok: false as const, error: { code: 'ABORTED', message: 'doc_anchor cancelled' } }
       const request = args as Parameters<DocAnchorRuntime['anchor']>[0]
       try {
         const result = await runtime.anchor(request)
