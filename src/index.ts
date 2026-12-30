@@ -22,6 +22,7 @@ import { DocAnchorRuntime, type EvidencePort } from './runtime.ts'
 import { makeDocAnchorTool } from './tools/doc-anchor.ts'
 import { makeDocLocateTool } from './tools/doc-locate.ts'
 import { makeDocTablesTool } from './tools/doc-tables.ts'
+import { isFiberLive } from '@perrylink/dsh-core/runtime/lifecycle'
 
 /** Cordis plugin name. */
 export const name = 'doc-anchor'
@@ -69,8 +70,8 @@ export { makeDocTablesTool } from './tools/doc-tables.ts'
  * @param config - raw plugin config.
  */
 export function apply(ctx: Context, config: ConfigShape): void {
+  if (!isFiberLive(ctx)) return
   const fiber = (ctx as { fiber?: { isDisposed?: boolean; signal?: AbortSignal } }).fiber
-  if (fiber?.isDisposed || fiber?.signal?.aborted) return
   const resolved = resolveConfig(config)
   const logger = ctx.logger('doc-anchor')
   if (!resolved.enabled) {
