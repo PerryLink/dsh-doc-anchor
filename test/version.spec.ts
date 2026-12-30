@@ -27,12 +27,12 @@ describe('package contract', () => {
   it('declares the bundle patch, files and the current DSH peer line', async () => {
     const pkg = await readJson(path.join(here, '..', 'package.json'))
     expect(pkg['type']).toBe('module')
-    expect(pkg['dsh']).toEqual({ manifestVersion: 1, bundle: { patch: './cordis.patch.yml' }, capabilities: ['tools:register'] })
+    expect(pkg['dsh']).toEqual({ manifestVersion: 1, bundle: { patch: './cordis.patch.yml' }, capabilities: ['tools:register', 'fs:read', 'fs:write', 'subprocess'] })
     expect(pkg['files']).toContain('lib')
     expect(pkg['files']).toContain('cordis.patch.yml')
     const engines = pkg['engines'] as Record<string, string>
     expect(engines['dsh']).toBe('>=0.3.0-rc.4 <0.4.0-0 || >=0.4.0-alpha.1 <0.5.0-0')
-    expect(engines['node']).toBe('>=24.9.0 <25 || >=26.13.1')
+    expect(engines['node']).toBe('^24.22.3 || >=26.13.1')
     // The shared protocol is a required peer, not a sibling feature plugin.
     expect((pkg['peerDependencies'] as Record<string, string>)['dsh-research-core']).toBe('^0.1.0')
     expect(pkg['dependencies']).toEqual({})

@@ -69,7 +69,8 @@ export { makeDocTablesTool } from './tools/doc-tables.ts'
  * @param config - raw plugin config.
  */
 export function apply(ctx: Context, config: ConfigShape): void {
-  if ((ctx as { fiber?: { signal?: AbortSignal } }).fiber?.signal?.aborted) return
+  const fiber = (ctx as { fiber?: { isDisposed?: boolean; signal?: AbortSignal } }).fiber
+  if (fiber?.isDisposed || fiber?.signal?.aborted) return
   const resolved = resolveConfig(config)
   const logger = ctx.logger('doc-anchor')
   if (!resolved.enabled) {
@@ -83,6 +84,8 @@ export function apply(ctx: Context, config: ConfigShape): void {
   }
   if (typeof ctx.inject === 'function') {
     ctx.inject(['researchEvidence'], (evCtx) => {
+      const evFiber = (evCtx as { fiber?: { isDisposed?: boolean; signal?: AbortSignal } }).fiber
+      if (fiber?.isDisposed || fiber?.signal?.aborted || evFiber?.isDisposed || evFiber?.signal?.aborted) return
       const live = evCtx.get('researchEvidence') as EvidencePort | undefined
       if (live === undefined) return
       runtime.setService(live)

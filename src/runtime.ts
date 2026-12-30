@@ -538,9 +538,9 @@ export class DocAnchorRuntime {
         throw new DocAnchorError('STORE_ERROR', `refusing to write an invalid REP record: ${validation.issues[0]?.code ?? 'unknown'}`)
       }
       const directory = path.join(this.config.root, this.config.recordDir)
-      await mkdir(directory, { recursive: true })
+      await mkdir(directory, { recursive: true, mode: 0o700 })
       const file = path.join(directory, `${extracted.snapshot.snapshotId.slice('sha256:'.length)}.rep.json`)
-      await writeFile(file, `${JSON.stringify(record, null, 2)}\n`, 'utf8')
+      await writeFile(file, `${JSON.stringify(record, null, 2)}\n`, { encoding: 'utf8', mode: 0o600 })
       recordPath = file
     } catch (error) {
       if (error instanceof DocAnchorError) throw error

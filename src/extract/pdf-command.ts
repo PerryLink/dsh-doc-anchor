@@ -73,7 +73,7 @@ export async function extractPdfWithCommand(
   const dir = await mkdtemp(path.join(tmpdir(), 'doc-anchor-pdf-'))
   const file = path.join(dir, 'input.pdf')
   try {
-    await writeFile(file, bytes)
+    await writeFile(file, bytes, { mode: 0o600 })
     const argv = options.backend === 'pdftotext'
       ? ['pdftotext', '-layout', file, '-']
       : splitCommandLine(options.command ?? '').map(part => part.replaceAll('{input}', file))
