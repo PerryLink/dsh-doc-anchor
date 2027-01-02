@@ -2,6 +2,6 @@
   "meta": {
     "title": "Document Evidence Anchors",
     "description": "Turn PDF, HTML, LaTeX, and Markdown documents into locatable evidence surfaces with immutable byte and text snapshots, page/section/paragraph/char anchors, and REP v1 records.",
-    "detail": "Provides deterministic doc_anchor, doc_locate, and doc_tables tools for exact character-offset citation and HTML/LaTeX table grid extraction."
+    "detail": "docs/MARKET-en.md"
   }
 }
